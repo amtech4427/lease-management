@@ -1,0 +1,24 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<ResponsivePopover id="bellPopover" title="{i18n>bell}" placement="Bottom" contentWidth="26rem" contentHeight="32rem" afterClose=".onBellClosed">
+		<endButton><Button text="{i18n>close}" press=".onCloseBell" /></endButton>
+		<IconTabBar id="bellTabs" selectedKey="{work>/tab}" expandable="false" stretchContentHeight="false">
+			<items>
+				<IconTabFilter key="work" text="{ parts: [{ value: 'actionItems' }, 'work>/total'], formatter: '.countedText' }">
+					<core:Fragment fragmentName="lease.ui.view.WorkItems" type="XML" />
+				</IconTabFilter>
+				<IconTabFilter key="news" text="{ parts: [{ value: 'notifications' }, 'work>/unread'], formatter: '.countedText' }">
+					<VBox>
+						<FlexBox justifyContent="End" visible="{= ${work>/unread} > 0 }"><Button id="readAllButton" text="{i18n>readAll}" type="Transparent" press=".onReadAll" /></FlexBox>
+						<List id="newsList" items="{work>/news}" noDataText="{i18n>noNotifications}" showSeparators="Inner">
+							<NotificationListItem
+								title="{ parts: ['work>kind', 'work>actor'], formatter: '.newsTitle' }"
+								description="{ parts: ['work>name', 'work>resource', 'work>code', 'work>versionNo', 'work>changeKind', 'work>comment', 'work>createdAt'], formatter: '.newsText' }"
+								unread="{= !${work>isRead} }"
+								showCloseButton="false" truncate="false" press=".onNews" />
+						</List>
+					</VBox>
+				</IconTabFilter>
+			</items>
+		</IconTabBar>
+	</ResponsivePopover>
+</core:FragmentDefinition>

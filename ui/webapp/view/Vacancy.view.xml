@@ -1,0 +1,52 @@
+<mvc:View
+	controllerName="lease.ui.controller.Vacancy"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:base="lease.ui.base"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading><Title text="{i18n>vacancy}" level="H1" /></f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true"><FlexBox wrap="Wrap" alignItems="End" columnGap="1rem" rowGap="0.5rem"><base:CompanySelection id="companies" page="vacancy" change=".onChangeCompanies" /><core:Fragment fragmentName="lease.ui.view.Day" type="XML" /></FlexBox></f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<Table
+				id="table" items="{list>/items}" growing="true" growingThreshold="100" noDataText="{i18n>noVacancy}" popinLayout="GridSmall" fixedLayout="false" contextualWidth="Auto"
+				ariaLabelledBy="tableTitle" busy="{list>/busy}" busyIndicatorDelay="300">
+				<headerToolbar>
+					<OverflowToolbar>
+						<Title id="tableTitle" text="{list>/title}" level="H2" />
+						<ToolbarSpacer />
+						<OverflowToolbarButton icon="sap-icon://download" text="{i18n>download}" tooltip="{i18n>download}" press=".onDownload" />
+					</OverflowToolbar>
+				</headerToolbar>
+				<columns>
+					<Column><Text text="{i18n>field_spaceId}" /></Column>
+					<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>field_floorId}" /></Column>
+					<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_spaceTypeId}" /></Column>
+					<Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_area}" /></Column>
+					<Column hAlign="End" minScreenWidth="Tablet" demandPopin="true" visible="{= ${list>/showsRates} !== false }"><Text text="{i18n>field_askingRent}" /></Column>
+					<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>field_vacantSince}" /></Column>
+					<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>field_freeUntil}" /></Column>
+					<Column visible="{list>/canOffer}"><Text text="" /></Column>
+				</columns>
+				<ColumnListItem type="Navigation" vAlign="Middle" press=".onOpen">
+					<ObjectIdentifier title="{list>name}" text="{ parts: ['list>code', 'list>buildingName'], formatter: '.placeText' }" />
+					<Text text="{ path: 'list>floor', formatter: '.formatter.orDash' }" />
+					<Text text="{list>type}" />
+					<Text text="{ path: 'list>area', formatter: '.areaText' }" />
+					<Text text="{ parts: ['list>askingRent', 'list>decimals', 'list>currencyCode', 'list>hidden'], formatter: '.askingRentText' }" />
+					<Text text="{ path: 'list>vacantSince', formatter: '.formatter.date' }" />
+					<Text text="{ path: 'list>freeUntil', formatter: '.formatter.date' }" />
+					<Button text="{i18n>makeOffer}" type="Transparent" press=".onOffer" visible="{list>canOffer}" />
+				</ColumnListItem>
+			</Table>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

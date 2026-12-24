@@ -1,0 +1,147 @@
+<mvc:View
+	controllerName="lease.ui.controller.Workflow"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page" busy="{list>/busy}" busyIndicatorDelay="300">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:breadcrumbs>
+					<Breadcrumbs currentLocationText="{list>/title}">
+						<Link text="{i18n>configuration}" press=".toConfiguration" />
+						<Link text="{i18n>res_workflows}" press=".toList" />
+					</Breadcrumbs>
+				</f:breadcrumbs>
+				<f:heading>
+					<HBox alignItems="Center" wrap="Wrap">
+						<Title id="title" text="{list>/title}" level="H1" wrapping="true" class="sapUiSmallMarginEnd" />
+						<ObjectStatus id="status" text="{= ${list>/status} ? ${i18n>enum_workflowStatus_draft} : '' }" visible="{= ${list>/status} === 'draft' }" state="Information" icon="sap-icon://edit" />
+						<ObjectStatus text="{i18n>enum_workflowStatus_active}" visible="{= ${list>/status} === 'active' }" state="Success" icon="sap-icon://accept" />
+						<ObjectStatus text="{i18n>enum_workflowStatus_retired}" visible="{= ${list>/status} === 'retired' }" state="None" icon="sap-icon://history" />
+					</HBox>
+				</f:heading>
+				<f:actions>
+					<Button id="saveButton" text="{i18n>save}" type="{= ${list>/isNew} ? 'Emphasized' : 'Default' }" press=".onSave" visible="{= ${list>/canEdit} }" />
+					<Button id="activateButton" text="{i18n>flowActivate}" type="Emphasized" press=".onActivate" visible="{= ${list>/canEdit} &amp;&amp; !${list>/isNew} }" />
+					<Button id="checkButton" text="{i18n>checkRole}" icon="sap-icon://validate" press=".onCheck" visible="{= !${list>/isNew} }" />
+					<Button id="changeButton" text="{i18n>flowChange}" type="Emphasized" press=".onChangeActive" visible="{list>/canChange}" />
+					<Button id="draftButton" text="{i18n>flowOpenDraft}" press=".onOpenDraft" visible="{= !!${list>/draftId} &amp;&amp; ${list>/status} !== 'draft' }" />
+					<Button id="copyButton" text="{i18n>flowCopy}" icon="sap-icon://copy" press=".onCopy" visible="{= !${list>/isNew} &amp;&amp; ${session>/companyCodes}.length &gt; 1 }" />
+					<Button id="retireButton" text="{i18n>flowRetire}" press=".onRetire" visible="{list>/canRetire}" />
+					<Button id="deleteButton" text="{i18n>delete}" press=".onDelete" visible="{list>/canDelete}" />
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+			<VBox>
+				<MessageStrip id="draftHint" text="{i18n>flowDraftHint}" showIcon="true" visible="{= ${list>/canEdit} &amp;&amp; !${list>/isNew} }" class="sapUiSmallMarginBottom" />
+				<MessageStrip text="{i18n>flowNewHint}" showIcon="true" visible="{list>/isNew}" class="sapUiSmallMarginBottom" />
+				<VBox id="findings" visible="{= ${list>/findings}.length > 0 }" items="{ path: 'list>/findings', templateShareable: false }" class="sapUiSmallMarginBottom">
+					<MessageStrip type="{list>type}" text="{list>text}" showIcon="true" class="sapUiTinyMarginBottom" />
+				</VBox>
+				<MessageStrip id="noFindings" type="Success" showIcon="true" text="{i18n>flowConsistent}" visible="{= ${list>/isChecked} &amp;&amp; ${list>/findings}.length === 0 }" class="sapUiSmallMarginBottom" />
+
+				<form:Form editable="true">
+					<form:layout><form:ColumnLayout columnsM="2" columnsL="4" columnsXL="4" /></form:layout>
+					<form:FormContainer>
+						<form:FormElement>
+							<form:label><Label text="{i18n>field_name}" required="true" /></form:label>
+							<Input id="name" value="{list>/name}" editable="{list>/canEdit}" maxLength="80" valueState="{= ${list>/errors/name} ? 'Error' : 'None' }" valueStateText="{list>/errors/name}" />
+						</form:FormElement>
+					</form:FormContainer>
+					<form:FormContainer>
+						<form:FormElement>
+							<form:label><Label text="{i18n>field_companyCodeId}" required="{list>/isNew}" /></form:label>
+							<Select
+								id="companyCodeId" width="100%" selectedKey="{list>/companyKey}" editable="{list>/isNew}" change=".onCompanyCode" items="{ path: 'list>/companies', templateShareable: false }" forceSelection="false"
+								valueState="{= ${list>/errors/companyCodeId} ? 'Error' : 'None' }" valueStateText="{list>/errors/companyCodeId}">
+								<core:Item key="{list>key}" text="{list>text}" />
+							</Select>
+						</form:FormElement>
+					</form:FormContainer>
+					<form:FormContainer>
+						<form:FormElement>
+							<form:label><Label text="{i18n>field_subjectKind}" /></form:label>
+							<Select id="subjectKind" change=".onKind" width="100%" selectedKey="{list>/kindKey}" editable="{= ${list>/canEdit} &amp;&amp; !${list>/replacesId} }" valueState="{= ${list>/errors/subjectKind} ? 'Error' : 'None' }" valueStateText="{list>/errors/subjectKind}">
+								<core:Item key="all" text="{i18n>enum_workflowKind_all}" />
+								<core:Item key="offer" text="{i18n>enum_workflowKind_offer}" />
+								<core:Item key="activation" text="{i18n>enum_workflowKind_activation}" />
+								<core:Item key="amendment" text="{i18n>enum_workflowKind_amendment}" />
+								<core:Item key="renewal" text="{i18n>enum_workflowKind_renewal}" />
+								<core:Item key="termination" text="{i18n>enum_workflowKind_termination}" />
+							</Select>
+							<Text id="kindHint" text="{= ${list>/kindKey} === 'activation' ? ${i18n>activationKindHint} : ${i18n>allKindHint} }" visible="{= ${list>/kindKey} === 'activation' || ${list>/kindKey} === 'all' }" />
+						</form:FormElement>
+					</form:FormContainer>
+					<form:FormContainer>
+						<form:FormElement>
+							<form:label><Label text="{i18n>field_contractTypeId}" /></form:label>
+							<Select
+								id="contractTypeId" width="100%" selectedKey="{list>/contractTypeKey}" editable="{= ${list>/canEdit} &amp;&amp; !${list>/replacesId} }" items="{ path: 'list>/contractTypes', templateShareable: false }"
+								valueState="{= ${list>/errors/contractTypeId} ? 'Error' : 'None' }" valueStateText="{list>/errors/contractTypeId}">
+								<core:Item key="{list>key}" text="{list>text}" />
+							</Select>
+						</form:FormElement>
+					</form:FormContainer>
+				</form:Form>
+
+				<VBox visible="{= !${list>/isNew} }">
+					<Title text="{i18n>flowSteps}" level="H2" class="sapUiMediumMarginTop" />
+					<Text text="{i18n>flowStepsText}" visible="{list>/canEdit}" class="sapUiTinyMarginBottom" />
+					<VBox id="editor" />
+
+					<Title text="{i18n>flowTry}" level="H2" class="sapUiMediumMarginTop" />
+					<Text text="{i18n>flowTryText}" class="sapUiTinyMarginBottom" />
+					<FlexBox wrap="Wrap" columnGap="1rem" rowGap="0.5rem" alignItems="End">
+						<VBox visible="{= ${list>/kindKey} === 'all' }">
+							<Label text="{i18n>field_subjectKind}" labelFor="tryKind" />
+							<Select id="tryKind" selectedKey="{list>/tryKind}">
+								<core:Item key="offer" text="{i18n>enum_workflowKind_offer}" />
+								<core:Item key="amendment" text="{i18n>enum_workflowKind_amendment}" />
+								<core:Item key="renewal" text="{i18n>enum_workflowKind_renewal}" />
+								<core:Item key="termination" text="{i18n>enum_workflowKind_termination}" />
+							</Select>
+						</VBox>
+						<VBox>
+							<Label text="{i18n>flowTryAmount}" labelFor="tryAmount" />
+							<Input id="tryAmount" value="{list>/tryAmount}" description="{list>/currencyCode}" textAlign="End" submit=".onTry" valueState="{= ${list>/errors/amount} ? 'Error' : 'None' }" valueStateText="{list>/errors/amount}" />
+						</VBox>
+						<Button id="tryButton" text="{i18n>flowTryButton}" press=".onTry" />
+					</FlexBox>
+					<VBox id="tried" visible="{= !!${list>/tried} }" class="sapUiSmallMarginTop">
+						<Text text="{list>/tried/text}" />
+						<List items="{ path: 'list>/tried/steps', templateShareable: false }" noDataText="{i18n>flowTryNone}">
+							<StandardListItem title="{list>title}" description="{list>people}" wrapping="true" />
+						</List>
+					</VBox>
+
+					<Title text="{i18n>flowVersions}" level="H2" class="sapUiMediumMarginTop" />
+					<List id="versions" items="{ path: 'list>/versionRows', templateShareable: false }">
+						<StandardListItem title="{list>title}" description="{list>when}" info="{list>info}" type="{= ${list>isShown} ? 'Inactive' : 'Navigation' }" press=".onVersion" />
+					</List>
+
+					<Title text="{i18n>historyTitle}" level="H2" class="sapUiMediumMarginTop" />
+					<Table id="history" items="{ path: 'list>/changes', templateShareable: false }" noDataText="{i18n>noHistory}" growing="true" growingThreshold="20" contextualWidth="Auto">
+						<columns>
+							<Column width="14rem"><Text text="{i18n>colWhen}" /></Column>
+							<Column width="12rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colWho}" /></Column>
+							<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colChanges}" /></Column>
+						</columns>
+						<items>
+							<ColumnListItem vAlign="Top">
+								<cells>
+									<Text text="{ path: 'list>changedAt', formatter: '.formatter.dateTime' }" />
+									<Text text="{list>changedBy}" />
+									<Text renderWhitespace="true" text="{list>actionText}&#10;{list>changesText}" />
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</VBox>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

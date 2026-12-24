@@ -1,0 +1,26 @@
+{
+  "name": "@lease/ui",
+  "version": "1.2.0",
+  "private": true,
+  "scripts": {
+    "build": "ui5 build --all --clean-dest --dest dist",
+    "lint": "ui5lint",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "@lease/theme": "0.1.0",
+    "@openui5/sap.f": "1.154.0",
+    "@openui5/sap.m": "1.154.0",
+    "@openui5/sap.tnt": "1.154.0",
+    "@openui5/sap.ui.core": "1.154.0",
+    "@openui5/sap.ui.layout": "1.154.0",
+    "@openui5/sap.ui.unified": "1.154.0",
+    "@openui5/sap.uxap": "1.154.0",
+    "@openui5/themelib_sap_horizon": "1.154.0"
+  },
+  "devDependencies": {
+    "@ui5/cli": "4.1.0",
+    "@ui5/linter": "1.23.10",
+    "puppeteer-core": "^26.3.0"
+  }
+}

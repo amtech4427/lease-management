@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798105153966,
+      "tag": "0000_directory",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798118002188,
+      "tag": "0001_system_level",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798118003479,
+      "tag": "0002_one_history",
+      "breakpoints": true
+    }
+  ]
+}

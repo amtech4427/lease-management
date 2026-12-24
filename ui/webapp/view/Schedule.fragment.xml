@@ -1,0 +1,38 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox>
+		<MessageStrip id="hiddenAmounts" text="{i18n>hiddenAmounts}" type="Information" showIcon="true" class="sapUiSmallMarginBottom" visible="{= (${lease>/hidden} || []).length > 0 }" />
+		<MessageStrip id="scheduleProblem" text="{view>/scheduleError}" type="Warning" showIcon="true" class="sapUiSmallMarginBottom" visible="{= !!${view>/scheduleError} }" />
+		<FlexBox id="scheduleTotals" items="{view>/totalsList}" wrap="Wrap" columnGap="2.5rem" rowGap="0.75rem" class="sapUiSmallMarginBottom" visible="{= ${schedule>/items}.length > 0 }">
+			<VBox><Label text="{view>label}" /><ObjectNumber number="{view>value}" /></VBox>
+		</FlexBox>
+		<Table
+			id="scheduleTable" items="{schedule>/items}" noDataText="{i18n>scheduleEmpty}" growing="true" growingThreshold="24"
+			popinLayout="GridSmall" contextualWidth="Auto" fixedLayout="false" busy="{view>/calculating}" busyIndicatorDelay="600">
+			<headerToolbar>
+				<OverflowToolbar>
+					<Title text="{i18n>sectionSchedule} ({= ${schedule>/items}.length })" level="H3" />
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column><Text text="{i18n>colDue}" /></Column>
+				<Column><Text text="{i18n>colItem}" /></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colPeriod}" /></Column>
+				<Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colNet}" /></Column>
+				<Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colTax}" /></Column>
+				<Column hAlign="End" minScreenWidth="50rem" demandPopin="true" popinDisplay="Inline"><Text text="{i18n>colWithholding}" /></Column>
+				<Column hAlign="End"><Text text="{i18n>colToCollect}" /></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true" visible="{= ${schedule>/hasPosted} === true }"><Text text="{i18n>colJournal}" /></Column>
+			</columns>
+			<ColumnListItem>
+				<Text text="{schedule>due}" />
+				<Text text="{schedule>name}" />
+				<Text text="{schedule>period}" />
+				<Text text="{schedule>net}" />
+				<Text text="{schedule>tax}" />
+				<Text text="{schedule>withholding}" />
+				<ObjectNumber number="{schedule>toCollect}" />
+				<Link text="{i18n>posted}" press=".onOpenJournal" visible="{= !!${schedule>journalId} }" />
+			</ColumnListItem>
+		</Table>
+	</VBox>
+</core:FragmentDefinition>

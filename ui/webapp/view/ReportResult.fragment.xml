@@ -1,0 +1,11 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:base="lease.ui.base" xmlns:core="sap.ui.core">
+	<VBox busy="{list>/isRunning}" busyIndicatorDelay="300">
+		<MessageStrip text="{list>/problem}" type="Warning" showIcon="true" class="sapUiSmallMarginBottom" visible="{= !!${list>/problem} }" />
+		<MessageStrip text="{i18n>partialReport}" type="Information" showIcon="true" class="sapUiSmallMarginBottom" visible="{= !!${list>/isPartial} }" />
+		<MessageStrip text="{i18n>mixedCurrencies}" type="Warning" showIcon="true" class="sapUiSmallMarginBottom" visible="{= !!${list>/isMixed} }" />
+		<MessageStrip text="{list>/shortened}" showIcon="true" class="sapUiSmallMarginBottom" visible="{= !!${list>/shortened} }" />
+		<Text text="{list>/note}" class="sapUiTinyMarginBottom" visible="{= !!${list>/note} &amp;&amp; !!${list>/hasResult} }" />
+		<base:ReportTable id="figures" content="{list>/content}" open=".onOpenFigure" description="{list>/name}" visible="{= !!${list>/hasResult} }" />
+		<Text text="{i18n>reportNothing}" visible="{= !!${list>/content} &amp;&amp; !${list>/hasResult} }" />
+	</VBox>
+</core:FragmentDefinition>

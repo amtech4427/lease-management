@@ -1,0 +1,34 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox>
+		<Table
+			id="spacesTable" items="{lease>/terms/spaces}" noDataText="{i18n>noSpaces}" popinLayout="GridSmall" contextualWidth="Auto" fixedLayout="false">
+			<headerToolbar>
+				<OverflowToolbar>
+					<Title text="{i18n>sectionSpaces} ({= ${lease>/terms/spaces}.length || 0 })" level="H3" />
+					<ToolbarSpacer />
+					<Button id="addSpaces" text="{i18n>addSpaces}" icon="sap-icon://add" type="Transparent" press=".onAddSpaces" visible="{= ${view>/editing} &amp;&amp; !${view>/spacesLocked} }" enabled="{= !!${lease>/companyKey} }" />
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column><Text text="{i18n>field_spaceId}" /></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_buildingId}" /></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_spaceTypeId}" /></Column>
+				<Column hAlign="End" width="12rem"><Text text="{i18n>field_area}" /></Column>
+				<Column width="3rem" visible="{= ${view>/editing} &amp;&amp; !${view>/spacesLocked} }"><Text text="" /></Column>
+			</columns>
+			<ColumnListItem vAlign="Middle" highlight="{= ${lease>error} ? 'Error' : 'None' }">
+				<ObjectIdentifier title="{lease>spaceName}" text="{lease>spaceText}" />
+				<Text text="{lease>buildingName}" />
+				<Text text="{lease>spaceTypeText}" />
+				<HBox justifyContent="End" alignItems="Center">
+					<Text text="{ path: 'lease>area', formatter: '.areaText' }" visible="{= !${view>/editing} || !!${view>/spacesLocked} }" />
+					<Input
+						value="{lease>area}" description="{session>/areaUnit}" textAlign="End" visible="{= ${view>/editing} &amp;&amp; !${view>/spacesLocked} }" change=".onArea" ariaLabelledBy="areaLabel"
+						valueState="{= ${lease>error} ? 'Error' : 'None' }" valueStateText="{lease>error}" />
+				</HBox>
+				<Button icon="sap-icon://delete" type="Transparent" tooltip="{i18n>remove}" press=".onRemoveSpace" />
+			</ColumnListItem>
+		</Table>
+		<core:InvisibleText id="areaLabel" text="{i18n>field_area}" />
+	</VBox>
+</core:FragmentDefinition>

@@ -1,0 +1,35 @@
+<mvc:View
+	controllerName="lease.ui.controller.Report"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:base="lease.ui.base"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page" busy="{list>/busy}" busyIndicatorDelay="300">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:breadcrumbs>
+					<Breadcrumbs currentLocationText="{list>/name}"><Link text="{i18n>res_reports}" press=".toList" /></Breadcrumbs>
+				</f:breadcrumbs>
+				<f:heading><Title id="title" text="{list>/name}" level="H1" wrapping="true" /></f:heading>
+				<f:expandedContent><Text text="{list>/description}" /></f:expandedContent>
+				<f:snappedContent><Text text="{list>/description}" /></f:snappedContent>
+				<f:actions>
+					<Button id="downloadButton" text="{i18n>download}" icon="sap-icon://download" type="Emphasized" press=".onDownload" enabled="{= !!${list>/hasResult} }" />
+					<Button id="editButton" text="{i18n>editLayout}" press=".onEdit" visible="{= !!${list>/name} }" />
+					<Button id="deleteButton" text="{i18n>delete}" press=".onDelete" visible="{= ${list>/canEdit} === true }" />
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true" visible="{= ${list>/hasFilters} === true || ${session>/companyCodes}.length &gt; 1 }">
+				<FlexBox wrap="Wrap" alignItems="Start" columnGap="1rem" rowGap="0.5rem">
+					<base:CompanySelection id="companies" page="reports" change=".onChangeCompanies" />
+					<FlexBox id="filters" wrap="Wrap" alignItems="Start" columnGap="1rem" rowGap="0.5rem" class="leaseFilterRest" />
+				</FlexBox>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content><core:Fragment fragmentName="lease.ui.view.ReportResult" type="XML" /></f:content>
+	</f:DynamicPage>
+</mvc:View>

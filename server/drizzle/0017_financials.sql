@@ -1,0 +1,4 @@
+-- Amounts get activities of their own. Everyone keeps seeing what they saw before.
+INSERT INTO role_permission (role_id, permission) SELECT DISTINCT role_id, p FROM role_permission, unnest(array['rent.read', 'deposit.read']) p WHERE permission IN ('offer.read', 'contract.read') ON CONFLICT DO NOTHING;--> statement-breakpoint
+INSERT INTO role_permission (role_id, permission) SELECT DISTINCT role_id, 'rate.read' FROM role_permission WHERE permission IN ('building.read', 'offer.write', 'contract.write') ON CONFLICT DO NOTHING;--> statement-breakpoint
+INSERT INTO role_permission (role_id, permission) SELECT DISTINCT role_id, 'report.financial' FROM role_permission WHERE permission IN ('rent.read', 'deposit.read', 'rate.read', 'posting.read') AND role_id NOT IN (SELECT id FROM role WHERE code = 'ERP') ON CONFLICT DO NOTHING;

@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<Table items="{view>/changes}" noDataText="{i18n>noHistory}" growing="true" growingThreshold="20" popinLayout="GridSmall" contextualWidth="Auto">
+		<columns>
+			<Column width="14rem"><Text text="{i18n>colWhen}" /></Column>
+			<Column width="12rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colWho}" /></Column>
+			<Column width="12rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colAction}" /></Column>
+			<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colChanges}" /></Column>
+		</columns>
+		<items>
+			<ColumnListItem vAlign="Top">
+				<cells>
+					<Text text="{ path: 'view>changedAt', formatter: '.formatter.dateTime' }" />
+					<Text text="{ path: 'view>changedBy', formatter: '.formatter.orDash' }" />
+					<Text text="{view>actionText}" />
+					<Text renderWhitespace="true" text="{view>changesText}" />
+				</cells>
+			</ColumnListItem>
+		</items>
+	</Table>
+</core:FragmentDefinition>

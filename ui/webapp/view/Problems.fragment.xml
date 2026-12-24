@@ -1,0 +1,13 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox id="problems" visible="{= ${list>/problems}.length > 0 }" class="sapUiSmallMarginBottom">
+		<MessageStrip text="{i18n>setupMissing}" type="Warning" showIcon="true" />
+		<List items="{list>/problems}" showSeparators="Inner">
+			<CustomListItem>
+				<FlexBox alignItems="Center" justifyContent="SpaceBetween" class="sapUiTinyMargin">
+					<Text text="{list>text}" />
+					<Button text="{i18n>openSetup}" type="Transparent" press=".onProblem" visible="{list>canOpen}" />
+				</FlexBox>
+			</CustomListItem>
+		</List>
+	</VBox>
+</core:FragmentDefinition>

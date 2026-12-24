@@ -1,0 +1,34 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:base="lease.ui.base" xmlns:core="sap.ui.core">
+	<VBox>
+		<MessageStrip id="neededLater" text="{i18n>neededLater}" type="Warning" showIcon="true" class="sapUiSmallMarginBottom" visible="{= ${lease>/approval/isNeededLater} === true }" />
+		<MessageStrip id="planOutdated" text="{i18n>planOutdated}" type="Warning" showIcon="true" class="sapUiSmallMarginBottom" visible="{= ${view>/flow/isDraft} === true &amp;&amp; ${lease>/plan/isOutdated} === true }">
+			<link><Link id="updatePlan" text="{i18n>planUpdate}" press=".onUpdatePlan" visible="{= ${lease>/plan/canUpdate} === true }" /></link>
+		</MessageStrip>
+		<MessageStrip id="planDifferences" text="{view>/flow/differencesText}" type="Information" showIcon="true" class="sapUiSmallMarginBottom" visible="{= !!${view>/flow/differencesText} }" />
+		<OverflowToolbar style="Clear" visible="{= ${view>/flow/isDraft} === true }">
+			<Text id="planName" text="{= ${view>/flow/changedText} || ${lease>/plan/workflowName} }" />
+			<ToolbarSpacer />
+			<Button id="changePlan" text="{i18n>planChange}" press=".onChangePlan" visible="{= ${lease>/plan/canEdit} === true &amp;&amp; ${lease>/plan/isOutdated} !== true }" />
+			<Button id="standardPlan" text="{i18n>planStandard}" press=".onStandardPlan" visible="{= ${lease>/plan/canEdit} === true &amp;&amp; ${lease>/plan/isOwn} === true }" />
+		</OverflowToolbar>
+		<base:WorkflowCanvas id="planCanvas" steps="{view>/flow/items}" label="{i18n>sectionApproval}" startText="{i18n>flowStart}" endText="{i18n>flowEnd}" besideText="{i18n>flowBeside}" />
+		<Table id="approvalTable" items="{lease>/approval/steps}" popinLayout="GridSmall" contextualWidth="Auto" visible="{= !!${lease>/approval} }" class="sapUiSmallMarginTop">
+			<columns>
+				<Column><Text text="{i18n>field_stepNo}" /></Column>
+				<Column><Text text="{i18n>field_offerStatus}" /></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colDecidedBy}" /></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_comment}" /></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true" hAlign="End" visible="{= ${lease>/approval/canAssign} === true }"><Text text="{i18n>assignStep}" /></Column>
+			</columns>
+			<ColumnListItem vAlign="Middle">
+				<ObjectIdentifier title="{lease>stageNo}. {lease>name}" text="{lease>decider}" />
+				<ObjectStatus
+					text="{ path: 'lease>status', formatter: '.stepText' }" state="{ path: 'lease>status', formatter: '.formatter.offerState' }"
+					icon="{ path: 'lease>status', formatter: '.formatter.offerIcon' }" />
+				<ObjectIdentifier title="{ path: 'lease>decidedBy', formatter: '.formatter.orDash' }" text="{ path: 'lease>decidedAt', formatter: '.formatter.dateTime' }" />
+				<Text text="{ path: 'lease>comment', formatter: '.formatter.orDash' }" />
+				<Button text="{i18n>assignSomeone}" press=".onAssignStep" visible="{= ${lease>status} === 'open' }" />
+			</ColumnListItem>
+		</Table>
+	</VBox>
+</core:FragmentDefinition>

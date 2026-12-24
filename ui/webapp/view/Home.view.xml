@@ -1,0 +1,105 @@
+<mvc:View
+	controllerName="lease.ui.controller.Home"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:base="lease.ui.base"
+	xmlns:card="sap.f.cards"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:grid="sap.ui.layout.cssgrid"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page" busy="{list>/busy}" busyIndicatorDelay="500">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading><Title text="{i18n>home}" level="H1" /></f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+			<VBox>
+				<grid:CSSGrid id="cards" gridTemplateColumns="repeat(auto-fill, minmax(min(21rem, 100%), 1fr))" gridGap="1rem">
+					<f:Card id="workCard">
+						<f:layoutData><grid:GridItemLayoutData gridColumn="1 / -1" /></f:layoutData>
+						<f:header><card:Header title="{i18n>actionItems}" subtitle="{i18n>actionItemsText}" iconSrc="sap-icon://activity-items" /></f:header>
+						<f:content>
+							<VBox width="100%" class="sapUiSmallMarginBeginEnd sapUiSmallMarginBottom"><core:Fragment fragmentName="lease.ui.view.WorkItems" type="XML" /></VBox>
+						</f:content>
+					</f:Card>
+
+					<f:Card id="occupancyCard" visible="{= !!${list>/occupancy} }">
+						<f:layoutData><grid:GridItemLayoutData gridColumn="1 / -1" /></f:layoutData>
+						<f:header>
+							<card:NumericHeader
+								title="{i18n>occupancyToday}" press=".onOccupancy" scale="%" detailsMaxLines="2"
+								number="{= ${list>/occupancy/percent/leased} === null ? '–' : ${list>/occupancy/percent/leased} }"
+								details="{ parts: ['list>/occupancy/area/vacant', 'list>/occupancy/count/vacant'], formatter: '.vacantText' }" />
+						</f:header>
+						<f:content>
+							<VBox width="100%" class="leaseTowers">
+								<base:OccupancyBar
+									percent="{list>/occupancy/percent}"
+									description="{ parts: [{ value: 'leased' }, 'list>/occupancy/percent', 'list>/occupancy/area'], formatter: '.shareText' }" />
+								<Title text="{i18n>mostVacant}" level="H3" titleStyle="H5" class="sapUiSmallMarginTop sapUiSmallMarginBottom" />
+								<Text text="{i18n>noVacancy}" visible="{= ${list>/occupancy/buildings}.length === 0 }" />
+								<grid:CSSGrid gridTemplateColumns="repeat(auto-fit, minmax(min(8rem, 45%), 1fr))" gridGap="1.5rem 0.5rem" class="leaseTowerRow" items="{list>/occupancy/buildings}">
+									<base:BuildingTower title="{list>name}" text="{ parts: ['list>area', 'list>count'], formatter: '.buildingVacancy' }" spaces="{list>plan}" press=".onBuilding" />
+								</grid:CSSGrid>
+							</VBox>
+						</f:content>
+					</f:Card>
+
+					<f:Card id="permitsCard" visible="{= !!${list>/permits} }">
+						<f:header>
+							<card:Header title="{i18n>cardPermits}" iconSrc="sap-icon://accelerated" press=".onPermits"
+								subtitle="{ parts: ['list>/permits/expired', 'list>/permits/expiring'], formatter: '.permitsText' }" />
+						</f:header>
+						<f:content>
+							<List items="{list>/permits/items}" noDataText="{i18n>noPermitsDue}" showSeparators="Inner">
+								<StandardListItem
+									title="{list>name}" description="{ parts: ['list>building', 'list>code'], formatter: '.permitText' }" type="Navigation" press=".onPermit" wrapping="true"
+									info="{ parts: ['list>status', 'list>validTo'], formatter: '.permitDate' }" infoState="{ path: 'list>status', formatter: '.formatter.permitState' }" />
+							</List>
+						</f:content>
+					</f:Card>
+
+					<f:Card id="rentCard" visible="{= !!${list>/rent} }">
+						<f:header>
+							<card:Header title="{i18n>cardRent}" iconSrc="sap-icon://money-bills" press=".onContracts"
+								subtitle="{ parts: [{ value: 'nextDays' }, 'list>/rent/days'], formatter: '.daysText' }"
+								statusText="{ parts: ['list>/rent/items', 'list>/rent/total'], formatter: '.countText' }" />
+						</f:header>
+						<f:content>
+							<VBox width="100%">
+								<VBox items="{list>/rent/totals}" class="sapUiSmallMarginBeginEnd">
+									<ObjectNumber class="sapMObjectNumberLarge" number="{ parts: ['list>amount', 'list>decimals'], formatter: '.moneyText' }" unit="{list>currencyCode}" />
+								</VBox>
+								<List items="{list>/rent/items}" noDataText="{i18n>noRentDue}" showSeparators="Inner">
+									<StandardListItem
+										title="{list>name}" description="{ parts: ['list>code', 'list>dueDate'], formatter: '.dueText' }" type="Navigation" press=".onContract" wrapping="true"
+										info="{ parts: ['list>amount', 'list>decimals', 'list>currencyCode'], formatter: '.moneyText' }" />
+								</List>
+							</VBox>
+						</f:content>
+					</f:Card>
+
+					<f:Card id="leasesCard" visible="{= !!${list>/leases} }">
+						<f:header>
+							<card:Header title="{i18n>cardLeases}" iconSrc="sap-icon://appointment-2" press=".onContracts"
+								subtitle="{ parts: [{ value: 'nextDays' }, 'list>/leases/days'], formatter: '.daysText' }"
+								statusText="{ parts: ['list>/leases/items', 'list>/leases/total'], formatter: '.countText' }" />
+						</f:header>
+						<f:content>
+							<List items="{list>/leases/items}" noDataText="{i18n>noLeasesEnding}" showSeparators="Inner">
+								<StandardListItem
+									title="{list>name}" description="{ parts: ['list>endDate', 'list>daysLeft'], formatter: '.endText' }" type="Navigation" press=".onContract" wrapping="true"
+									info="{list>code}" />
+							</List>
+						</f:content>
+					</f:Card>
+				</grid:CSSGrid>
+				<MessageStrip
+					text="{i18n>homeEmpty}" showIcon="true"
+					visible="{= ${list>/isLoaded} &amp;&amp; !${list>/approvals} &amp;&amp; !${list>/occupancy} &amp;&amp; !${list>/rent} }" />
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

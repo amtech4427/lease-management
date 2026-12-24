@@ -1,0 +1,8 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox class="leaseFilter">
+		<Label text="{i18n>asOf}" labelFor="day" />
+		<DatePicker
+			id="day" value="{list>/on}" valueFormat="yyyy-MM-dd" displayFormat="medium" required="true" width="100%" change=".onDay"
+			valueState="{list>/onState}" valueStateText="{i18n>badDate}" />
+	</VBox>
+</core:FragmentDefinition>

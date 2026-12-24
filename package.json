@@ -1,0 +1,20 @@
+{
+  "name": "lease-management",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "server",
+    "ui",
+    "ui/theme"
+  ],
+  "scripts": {
+    "client": "node server/scripts/client.js",
+    "platform": "node server/scripts/platform.js",
+    "release": "node scripts/release.mjs",
+    "build:ui": "npm run build -w @lease/ui",
+    "lint:ui": "npm run lint -w @lease/ui",
+    "test": "npm test -w server",
+    "test:ui": "npm test -w @lease/ui --"
+  }
+}

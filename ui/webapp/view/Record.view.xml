@@ -1,0 +1,68 @@
+<mvc:View
+	controllerName="lease.ui.controller.Record"
+	height="100%"
+	xmlns="sap.uxap"
+	xmlns:core="sap.ui.core"
+	xmlns:m="sap.m"
+	xmlns:mvc="sap.ui.core.mvc">
+	<ObjectPageLayout
+		id="objectPage"
+		upperCaseAnchorBar="false"
+		showFooter="{view>/editing}"
+		busy="{view>/busy}"
+		busyIndicatorDelay="300">
+		<headerTitle>
+			<ObjectPageDynamicHeaderTitle>
+				<breadcrumbs>
+					<m:Breadcrumbs id="breadcrumbs" currentLocationText="{= ${view>/subtitle} || ${view>/title} }" />
+				</breadcrumbs>
+				<heading><m:Title text="{view>/title}" level="H1" wrapping="true" /></heading>
+				<snappedTitleOnMobile><m:Title text="{view>/title}" /></snappedTitleOnMobile>
+				<actions>
+					<m:Button id="editButton" text="{i18n>edit}" type="Emphasized" press=".onEdit" visible="{= ${view>/canEdit} &amp;&amp; !${view>/editing} }" />
+					<m:Button
+						id="blockButton" text="{= ${view>/isBlocked} ? ${i18n>unblockAction} : ${i18n>blockAction} }" press=".onBlock"
+						visible="{= ${view>/canEdit} &amp;&amp; ${view>/canBlock} &amp;&amp; !${view>/editing} }" />
+					<m:Button id="extendAllButton" text="{i18n>extendAll}" press=".onExtendAll" visible="{= ${view>/canExtendAll} &amp;&amp; !${view>/editing} }" />
+					<m:Button id="renewButton" text="{i18n>renewPermit}" press=".onRenew" visible="{= ${view>/canRenew} &amp;&amp; !${view>/editing} }" />
+					<m:Button id="deleteButton" text="{i18n>delete}" press=".onDelete" visible="{= ${view>/canDelete} &amp;&amp; !${view>/editing} }" />
+					<m:Button id="tokenButton" text="{i18n>createToken}" press=".onToken" visible="{= ${view>/canCreateToken} &amp;&amp; !${view>/editing} }" />
+					<m:Button id="removeTokenButton" text="{i18n>removeToken}" press=".onRemoveToken" visible="{= ${view>/hasToken} &amp;&amp; !${view>/editing} }" />
+					<m:Button text="{i18n>resetPassword}" press=".onResetPassword" visible="{= ${view>/canResetPassword} &amp;&amp; !${view>/editing} }" />
+				</actions>
+			</ObjectPageDynamicHeaderTitle>
+		</headerTitle>
+		<headerContent>
+			<m:VBox>
+				<m:FlexBox id="facts" wrap="Wrap" columnGap="3rem" rowGap="1rem" />
+				<m:MessageStrip id="unusable" text="{i18n>notUsable}" type="Warning" showIcon="true" visible="{= ${view>/isUnusable} === true }" class="sapUiSmallMarginTop">
+					<m:link><m:Link text="{i18n>extend}" press=".onExtend" /></m:link>
+				</m:MessageStrip>
+			</m:VBox>
+		</headerContent>
+		<sections>
+			<ObjectPageSection id="general" titleUppercase="false" title="{i18n>sectionGeneral}">
+				<subSections>
+					<ObjectPageSubSection>
+						<m:VBox id="readBox" visible="{= !${view>/editing} }" />
+						<m:VBox id="editBox" visible="{view>/editing}" />
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+			<ObjectPageSection id="history" titleUppercase="false" title="{i18n>sectionHistory}">
+				<subSections>
+					<ObjectPageSubSection>
+						<core:Fragment fragmentName="lease.ui.view.History" type="XML" />
+					</ObjectPageSubSection>
+				</subSections>
+			</ObjectPageSection>
+		</sections>
+		<footer>
+			<m:OverflowToolbar>
+				<m:ToolbarSpacer />
+				<m:Button id="saveButton" text="{i18n>save}" type="Emphasized" press=".onSave" />
+				<m:Button id="cancelButton" text="{i18n>cancel}" type="Transparent" press=".onCancel" />
+			</m:OverflowToolbar>
+		</footer>
+	</ObjectPageLayout>
+</mvc:View>

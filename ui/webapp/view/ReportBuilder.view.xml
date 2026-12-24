@@ -1,0 +1,120 @@
+<mvc:View
+	controllerName="lease.ui.controller.ReportBuilder"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:base="lease.ui.base"
+	xmlns:card="sap.f.cards"
+	xmlns:core="sap.ui.core"
+	xmlns:dnd="sap.ui.core.dnd"
+	xmlns:f="sap.f"
+	xmlns:grid="sap.ui.layout.cssgrid"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page" busy="{list>/busy}" busyIndicatorDelay="300">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:breadcrumbs>
+					<Breadcrumbs currentLocationText="{i18n>reportBuilder}"><Link text="{i18n>res_reports}" press=".onBack" /></Breadcrumbs>
+				</f:breadcrumbs>
+				<f:heading><Title id="title" text="{list>/heading}" level="H1" wrapping="true" /></f:heading>
+				<f:actions>
+					<Button id="saveButton" text="{i18n>save}" type="Emphasized" press=".onSave" visible="{= !!${list>/source} }" enabled="{= ${list>/rows}.length + ${list>/values}.length > 0 }" />
+					<Button id="openButton" text="{i18n>openReport}" press=".onOpenReport" visible="{= !!${list>/id} }" />
+					<Button id="downloadButton" text="{i18n>download}" icon="sap-icon://download" press=".onDownload" visible="{= !!${list>/source} }" enabled="{= !!${list>/hasResult} }" />
+					<Button id="startOverButton" text="{i18n>changeSource}" press=".onStartOver" visible="{= !!${list>/source} }" />
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+			<VBox>
+				<VBox id="start" visible="{= !${list>/source} &amp;&amp; !${list>/busy} }">
+					<Title text="{i18n>reportStart}" level="H2" class="sapUiSmallMarginBottom" />
+					<grid:CSSGrid id="sources" gridTemplateColumns="repeat(auto-fill, minmax(min(18rem, 100%), 1fr))" gridGap="1rem" items="{ path: 'list>/sources', templateShareable: false }">
+						<f:Card class="leaseTile"><f:header><card:Header title="{list>title}" subtitle="{list>text}" iconSrc="{list>icon}" press=".onSource" /></f:header></f:Card>
+					</grid:CSSGrid>
+					<List id="saved" headerText="{i18n>reportOpen}" noDataText="{i18n>noReports}" class="sapUiMediumMarginTop" items="{ path: 'list>/saved', templateShareable: false }">
+						<StandardListItem type="Navigation" press=".onOpenSaved" title="{list>name}" description="{list>description}" info="{list>sourceText}" wrapping="true" />
+					</List>
+				</VBox>
+				<grid:CSSGrid class="leaseBuilder" visible="{= !!${list>/source} }">
+					<VBox class="leasePalette">
+						<Title text="{i18n>fields}" level="H2" />
+						<Text text="{i18n>fieldsHint}" class="sapUiTinyMarginBottom" />
+						<SearchField id="search" placeholder="{i18n>searchFields}" liveChange=".onSearchFields" showSearchButton="false" />
+						<ScrollContainer vertical="true" horizontal="false" class="leasePaletteList">
+							<List
+								id="palette" class="sapUiSizeCompact" noDataText="{i18n>nothingFound}"
+								items="{ path: 'list>/palette', templateShareable: false, sorter: { path: 'kind', group: '.kindGroup' } }">
+								<dragDropConfig>
+									<dnd:DragInfo groupName="fields" sourceAggregation="items" />
+									<dnd:DropInfo groupName="fields" drop=".onDropBack" />
+								</dragDropConfig>
+								<StandardListItem type="Active" press=".onField" title="{list>text}" icon="{ path: 'list>type', formatter: '.kindIcon' }" />
+							</List>
+						</ScrollContainer>
+					</VBox>
+					<VBox class="leaseCanvas">
+						<FlexBox class="sapUiSmallMarginBottom"><base:CompanySelection id="companies" page="reports" change=".onChangeCompanies" /></FlexBox>
+						<grid:CSSGrid gridTemplateColumns="repeat(auto-fit, minmax(min(11rem, 100%), 1fr))" gridGap="1rem" class="sapUiSmallMarginBottom">
+						<List
+							id="zone_rows" headerText="{i18n>zone_rows}" noDataText="{i18n>zoneEmpty_rows}" mode="Delete" delete=".onRemove" class="leaseZone" app:zone="rows"
+							items="{ path: 'list>/rows', templateShareable: false }">
+							<dragDropConfig>
+								<dnd:DragInfo groupName="fields" sourceAggregation="items" />
+								<dnd:DropInfo groupName="fields" targetAggregation="items" dropPosition="Between" drop=".onDrop" />
+								<dnd:DropInfo groupName="fields" drop=".onDrop" />
+							</dragDropConfig>
+							<StandardListItem
+								type="Active" press=".onSettings" title="{ path: 'list>field', formatter: '.fieldText' }" wrapping="true"
+								description="{ parts: [{ value: 'rows' }, 'list>', 'list>/source'], formatter: '.settingText' }" />
+						</List>
+						<List
+							id="zone_across" headerText="{i18n>zone_across}" noDataText="{i18n>zoneEmpty_across}" mode="Delete" delete=".onRemove" class="leaseZone" app:zone="across"
+							items="{ path: 'list>/across', templateShareable: false }">
+							<dragDropConfig>
+								<dnd:DragInfo groupName="fields" sourceAggregation="items" />
+								<dnd:DropInfo groupName="fields" targetAggregation="items" dropPosition="Between" drop=".onDrop" />
+								<dnd:DropInfo groupName="fields" drop=".onDrop" />
+							</dragDropConfig>
+							<StandardListItem
+								type="Active" press=".onSettings" title="{ path: 'list>field', formatter: '.fieldText' }" wrapping="true"
+								description="{ parts: [{ value: 'across' }, 'list>', 'list>/source'], formatter: '.settingText' }" />
+						</List>
+						<List
+							id="zone_values" headerText="{i18n>zone_values}" noDataText="{i18n>zoneEmpty_values}" mode="Delete" delete=".onRemove" class="leaseZone" app:zone="values"
+							items="{ path: 'list>/values', templateShareable: false }">
+							<dragDropConfig>
+								<dnd:DragInfo groupName="fields" sourceAggregation="items" />
+								<dnd:DropInfo groupName="fields" targetAggregation="items" dropPosition="Between" drop=".onDrop" />
+								<dnd:DropInfo groupName="fields" drop=".onDrop" />
+							</dragDropConfig>
+							<StandardListItem
+								type="Active" press=".onSettings" title="{ path: 'list>field', formatter: '.fieldText' }" wrapping="true"
+								description="{ parts: [{ value: 'values' }, 'list>', 'list>/source'], formatter: '.settingText' }" />
+						</List>
+						<List
+							id="zone_filters" headerText="{i18n>zone_filters}" noDataText="{i18n>zoneEmpty_filters}" mode="Delete" delete=".onRemove" class="leaseZone" app:zone="filters"
+							items="{ path: 'list>/filters', templateShareable: false }">
+							<dragDropConfig>
+								<dnd:DragInfo groupName="fields" sourceAggregation="items" />
+								<dnd:DropInfo groupName="fields" targetAggregation="items" dropPosition="Between" drop=".onDrop" />
+								<dnd:DropInfo groupName="fields" drop=".onDrop" />
+							</dragDropConfig>
+							<StandardListItem
+								type="Active" press=".onSettings" title="{ path: 'list>field', formatter: '.fieldText' }" wrapping="true"
+								description="{ parts: [{ value: 'filters' }, 'list>', 'list>/source'], formatter: '.settingText' }" />
+						</List>
+						</grid:CSSGrid>
+						<OverflowToolbar design="Transparent" class="sapUiTinyMarginBottom">
+							<Title text="{i18n>preview}" level="H2" />
+							<ToolbarSpacer />
+							<CheckBox id="subtotals" text="{i18n>subtotals}" selected="{list>/subtotals}" select=".onSubtotals" enabled="{= ${list>/rows}.length > 1 &amp;&amp; ${list>/values}.length > 0 }" />
+						</OverflowToolbar>
+						<Text text="{i18n>previewEmpty}" visible="{= ${list>/rows}.length + ${list>/values}.length === 0 }" />
+						<core:Fragment fragmentName="lease.ui.view.ReportResult" type="XML" />
+					</VBox>
+				</grid:CSSGrid>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

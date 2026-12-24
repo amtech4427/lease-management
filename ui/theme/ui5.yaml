@@ -1,0 +1,5 @@
+specVersion: "3.0"
+type: theme-library
+metadata:
+  name: lease.theme
+  copyright: Lease Management. Extends the OpenUI5 Horizon theme (Apache License 2.0).

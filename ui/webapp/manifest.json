@@ -1,0 +1,277 @@
+{
+	"_version": "2.0.0",
+	"sap.app": {
+		"id": "lease.ui",
+		"type": "application",
+		"title": "{{appTitle}}",
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"supportedLocales": [
+				""
+			],
+			"fallbackLocale": ""
+		},
+		"applicationVersion": {
+			"version": "1.2.0"
+		}
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "lease.ui.view.App",
+			"type": "XML",
+			"id": "app"
+		},
+		"dependencies": {
+			"minUI5Version": "1.154.0",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.f": {},
+				"sap.tnt": {},
+				"sap.uxap": {},
+				"sap.ui.layout": {},
+				"sap.ui.unified": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"handleValidation": true,
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "lease.ui.i18n.i18n",
+					"supportedLocales": [
+						""
+					],
+					"fallbackLocale": ""
+				}
+			}
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"type": "View",
+				"viewType": "XML",
+				"path": "lease.ui.view",
+				"controlId": "content",
+				"controlAggregation": "pages",
+				"transition": "show"
+			},
+			"routes": [
+				{
+					"name": "home",
+					"pattern": "",
+					"target": "home"
+				},
+				{
+					"name": "occupancy",
+					"pattern": "occupancy",
+					"target": "occupancy"
+				},
+				{
+					"name": "buildingOccupancy",
+					"pattern": "occupancy/{id}:?query:",
+					"target": "buildingOccupancy"
+				},
+				{
+					"name": "vacancy",
+					"pattern": "vacancy",
+					"target": "vacancy"
+				},
+				{
+					"name": "approvals",
+					"pattern": "approvals",
+					"target": "approvals"
+				},
+				{
+					"name": "configuration",
+					"pattern": "configuration",
+					"target": "configuration"
+				},
+				{
+					"name": "erp",
+					"pattern": "api-clients",
+					"target": "erp"
+				},
+				{
+					"name": "list",
+					"pattern": "{resource}",
+					"target": "list"
+				},
+				{
+					"name": "offer",
+					"pattern": "offers/{id}:?query:",
+					"target": "offer"
+				},
+				{
+					"name": "contract",
+					"pattern": "contracts/{id}",
+					"target": "contract"
+				},
+				{
+					"name": "contractChange",
+					"pattern": "contracts/{id}/changes/{no}",
+					"target": "contractChange"
+				},
+				{
+					"name": "postingRun",
+					"pattern": "posting-runs/{id}:?query:",
+					"target": "postingRun"
+				},
+				{
+					"name": "journal",
+					"pattern": "journals/{id}",
+					"target": "journal"
+				},
+				{
+					"name": "export",
+					"pattern": "exports/{id}:?query:",
+					"target": "export"
+				},
+				{
+					"name": "report",
+					"pattern": "reports/{id}",
+					"target": "report"
+				},
+				{
+					"name": "reportBuilder",
+					"pattern": "reports/{id}/design",
+					"target": "reportBuilder"
+				},
+				{
+					"name": "workflow",
+					"pattern": "workflows/{id}",
+					"target": "workflow"
+				},
+				{
+					"name": "role",
+					"pattern": "roles/{id}",
+					"target": "role"
+				},
+				{
+					"name": "template",
+					"pattern": "document-templates/{id}",
+					"target": "template"
+				},
+				{
+					"name": "record",
+					"pattern": "{resource}/{id}",
+					"target": "record"
+				}
+			],
+			"targets": {
+				"home": {
+					"id": "home",
+					"name": "Home",
+					"level": 0
+				},
+				"occupancy": {
+					"id": "occupancy",
+					"name": "Occupancy",
+					"level": 1
+				},
+				"buildingOccupancy": {
+					"id": "buildingOccupancy",
+					"name": "BuildingOccupancy",
+					"level": 2
+				},
+				"vacancy": {
+					"id": "vacancy",
+					"name": "Vacancy",
+					"level": 1
+				},
+				"list": {
+					"id": "list",
+					"name": "List",
+					"level": 1
+				},
+				"record": {
+					"id": "record",
+					"name": "Record",
+					"level": 2
+				},
+				"offer": {
+					"id": "offer",
+					"name": "Offer",
+					"level": 2
+				},
+				"approvals": {
+					"id": "approvals",
+					"name": "Approvals",
+					"level": 1
+				},
+				"contract": {
+					"id": "contract",
+					"name": "Contract",
+					"level": 3
+				},
+				"contractChange": {
+					"id": "contractChange",
+					"name": "ContractChange",
+					"level": 4
+				},
+				"postingRun": {
+					"id": "postingRun",
+					"name": "PostingRun",
+					"level": 2
+				},
+				"journal": {
+					"id": "journal",
+					"name": "Journal",
+					"level": 3
+				},
+				"export": {
+					"id": "export",
+					"name": "Export",
+					"level": 2
+				},
+				"configuration": {
+					"id": "configuration",
+					"name": "Configuration",
+					"level": 1
+				},
+				"report": {
+					"id": "report",
+					"name": "Report",
+					"level": 2
+				},
+				"workflow": {
+					"id": "workflow",
+					"name": "Workflow",
+					"level": 3
+				},
+				"role": {
+					"id": "role",
+					"name": "Role",
+					"level": 3
+				},
+				"reportBuilder": {
+					"id": "reportBuilder",
+					"name": "ReportBuilder",
+					"level": 3
+				},
+				"erp": {
+					"id": "erp",
+					"name": "Erp",
+					"level": 2
+				},
+				"template": {
+					"id": "template",
+					"name": "Template",
+					"level": 3
+				}
+			}
+		}
+	}
+}

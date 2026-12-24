@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+*.log
+.release/
+backups/
+.data/
+ui/test/failed-*.png
+docs/Lease-Management-Test-Accounts.xlsx
+docker/certs/

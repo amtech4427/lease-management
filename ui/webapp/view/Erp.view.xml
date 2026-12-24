@@ -1,0 +1,128 @@
+<mvc:View
+	controllerName="lease.ui.controller.Erp"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page" busy="{list>/busy}" busyIndicatorDelay="300">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:breadcrumbs>
+					<Breadcrumbs currentLocationText="{i18n>res_api-clients}"><Link text="{i18n>configuration}" press=".onConfiguration" /></Breadcrumbs>
+				</f:breadcrumbs>
+				<f:heading><Title text="{i18n>res_api-clients}" level="H1" /></f:heading>
+				<f:actions><Button id="saveButton" text="{i18n>save}" type="Emphasized" press=".onSave" enabled="{= ${list>/isChanged} === true }" /></f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+			<VBox>
+				<Title text="{i18n>erpConnection}" level="H2" />
+				<Text text="{i18n>erpConnectionText}" class="sapUiSmallMarginBottom" />
+				<FlexBox wrap="Wrap" alignItems="Start" columnGap="3rem" rowGap="1rem">
+					<VBox>
+						<Label text="{i18n>field_erpEnabled}" labelFor="erpEnabled" />
+						<Switch id="erpEnabled" state="{list>/erpEnabled}" customTextOn="{i18n>yes}" customTextOff="{i18n>no}" change=".onChanged" />
+					</VBox>
+					<VBox visible="{list>/erpEnabled}">
+						<Label text="{i18n>field_erpFrom}" labelFor="erpFrom" />
+						<DatePicker
+							id="erpFrom" value="{list>/erpFrom}" valueFormat="yyyy-MM-dd" displayFormat="medium" placeholder="{i18n>erpFromHint}" change=".onDate"
+							valueState="{= ${list>/errors/erpFrom} ? 'Error' : 'None' }" valueStateText="{list>/errors/erpFrom}" />
+						<Text text="{i18n>erpFromText}" class="sapUiTinyMarginTop" />
+					</VBox>
+				</FlexBox>
+				<MessageStrip id="status" text="{list>/status}" showIcon="true" type="{= ${list>/saved/erpEnabled} ? 'Success' : 'Information' }" class="sapUiSmallMarginTop" visible="{= !!${list>/saved} }" />
+
+				<MessageStrip id="lostWrite" text="{list>/lostWrite}" type="Warning" showIcon="true" class="sapUiSmallMarginTop" visible="{= !!${list>/lostWrite} }" />
+				<Table id="clients" items="{ path: 'list>/clients', templateShareable: false }" noDataText="{i18n>erpNoTokens}" popinLayout="GridSmall" contextualWidth="Auto" fixedLayout="false" class="sapUiMediumMarginTop">
+					<headerToolbar>
+						<OverflowToolbar>
+							<Title text="{list>/clientsTitle}" level="H2" />
+							<ToolbarSpacer />
+							<Button id="addClient" text="{i18n>add}" icon="sap-icon://add" type="Transparent" press=".onAddClient" />
+						</OverflowToolbar>
+					</headerToolbar>
+					<columns>
+						<Column><Text text="{i18n>field_name}" /></Column>
+						<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_roleId}" /></Column>
+						<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_companyCodeId}" /></Column>
+						<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>field_tokenCreatedOn}" /></Column>
+						<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>field_lastUsedOn}" /></Column>
+						<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_isBlocked}" /></Column>
+					</columns>
+					<ColumnListItem type="Navigation" vAlign="Middle" press=".onOpenClient">
+						<Text text="{list>name}" />
+						<Text text="{list>roleIdText}" />
+						<Text text="{= ${list>companyCodeIdText} || ${i18n>allCompanyCodes} }" />
+						<Text wrapping="false" text="{ path: 'list>tokenCreatedOn', formatter: '.formatter.date' }" />
+						<Text wrapping="false" text="{ path: 'list>lastUsedOn', formatter: '.formatter.date' }" />
+						<ObjectStatus text="{= ${list>isBlocked} ? ${i18n>statusBlocked} : ${i18n>statusActive} }" state="{= ${list>isBlocked} ? 'Error' : 'Success' }" />
+					</ColumnListItem>
+				</Table>
+
+				<OverflowToolbar design="Transparent" class="sapUiMediumMarginTop">
+					<Title text="{i18n>apiLibrary}" level="H2" />
+					<ToolbarSpacer />
+					<Button id="downloadApi" text="{i18n>apiDownload}" icon="sap-icon://download" type="Transparent" press=".onDownload" />
+				</OverflowToolbar>
+				<Text text="{list>/about}" />
+				<MessageStrip id="libraryOff" text="{i18n>apiLibraryOff}" showIcon="true" class="sapUiTinyMarginTop" visible="{= !!${list>/saved} &amp;&amp; !${list>/saved/erpEnabled} }" />
+				<HBox alignItems="Center" wrap="Wrap" class="sapUiSmallMarginTopBottom">
+					<Label text="{i18n>apiAddress}" showColon="true" class="sapUiTinyMarginEnd" />
+					<Text text="{list>/address}" />
+					<Button icon="sap-icon://copy" type="Transparent" tooltip="{i18n>copy}" press=".onCopyAddress" />
+				</HBox>
+				<Text text="{i18n>apiSignIn}" class="sapUiSmallMarginBottom" />
+				<SearchField id="search" placeholder="{i18n>apiSearch}" liveChange=".onSearch" showSearchButton="false" class="leaseLibrarySearch sapUiTinyMarginBottom" />
+				<List id="endpoints" noDataText="{i18n>nothingFound}" items="{ path: 'list>/endpoints', templateShareable: false, sorter: { path: 'tag', group: true } }">
+					<CustomListItem>
+						<Panel expandable="true" expanded="false" accessibleRole="Region">
+							<headerToolbar>
+								<Toolbar design="Transparent" height="auto" class="leaseEndpoint">
+									<FlexBox wrap="Wrap" alignItems="Center" columnGap="0.75rem">
+										<ObjectStatus text="{list>method}" state="{ path: 'list>method', formatter: '.methodState' }" inverted="true" />
+										<Title text="{list>path}" level="H4" wrapping="true" />
+										<Text text="{list>summary}" />
+									</FlexBox>
+								</Toolbar>
+							</headerToolbar>
+							<VBox>
+								<Text text="{list>description}" visible="{= !!${list>description} }" class="sapUiSmallMarginBottom" />
+								<Table items="{ path: 'list>parameters', templateShareable: false }" visible="{= ${list>parameters}.length > 0 }" contextualWidth="Auto" popinLayout="GridSmall" fixedLayout="false" class="sapUiSmallMarginBottom">
+									<headerToolbar><Toolbar><Title text="{i18n>apiParameters}" level="H5" /></Toolbar></headerToolbar>
+									<columns>
+										<Column><Text text="{i18n>field_name}" /></Column><Column><Text text="{i18n>apiType}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>apiRequired}" /></Column><Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_description}" /></Column>
+									</columns>
+									<ColumnListItem><Text text="{list>name}" /><Text text="{list>type}" /><Text text="{ path: 'list>isRequired', formatter: '.requiredText' }" /><Text text="{list>text}" /></ColumnListItem>
+								</Table>
+								<Table items="{ path: 'list>body', templateShareable: false }" visible="{= ${list>body}.length > 0 }" growing="true" growingThreshold="15" contextualWidth="Auto" popinLayout="GridSmall" fixedLayout="false" class="sapUiSmallMarginBottom">
+									<headerToolbar><Toolbar><Title text="{i18n>apiBody}" level="H5" /></Toolbar></headerToolbar>
+									<columns>
+										<Column><Text text="{i18n>field_name}" /></Column><Column><Text text="{i18n>apiType}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>apiRequired}" /></Column><Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_description}" /></Column>
+									</columns>
+									<ColumnListItem><Text text="{list>name}" /><Text text="{list>type}" /><Text text="{ path: 'list>isRequired', formatter: '.requiredText' }" /><Text text="{list>text}" /></ColumnListItem>
+								</Table>
+								<Table items="{ path: 'list>answer', templateShareable: false }" visible="{= ${list>answer}.length > 0 }" growing="true" growingThreshold="15" contextualWidth="Auto" popinLayout="GridSmall" fixedLayout="false" class="sapUiSmallMarginBottom">
+									<headerToolbar><Toolbar><Title text="{i18n>apiAnswer}" level="H5" /><Text text="{list>answerText}" /></Toolbar></headerToolbar>
+									<columns>
+										<Column><Text text="{i18n>field_name}" /></Column><Column><Text text="{i18n>apiType}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_description}" /></Column>
+									</columns>
+									<ColumnListItem><Text text="{list>name}" /><Text text="{list>type}" /><Text text="{list>text}" /></ColumnListItem>
+								</Table>
+								<Toolbar design="Transparent">
+									<Title text="{i18n>apiExample}" level="H5" /><ToolbarSpacer />
+									<Button text="{i18n>copy}" icon="sap-icon://copy" type="Transparent" press=".onCopyExample" />
+								</Toolbar>
+								<Text text="{list>example}" renderWhitespace="true" class="leaseCode" />
+							</VBox>
+						</Panel>
+					</CustomListItem>
+				</List>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

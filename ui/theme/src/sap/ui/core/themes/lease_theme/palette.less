@@ -1,0 +1,116 @@
+// Graphite palette with amber accents. Overrides the Horizon base parameters; everything else derives from these.
+// A client's own brand color is applied on top at run time (see server/src/branding.js).
+
+// Base palette
+@sapPrimary1: #e9ebee;   // selected rows
+@sapPrimary2: #333a42;   // brand and main action
+@sapPrimary4: #f6f5f2;   // page background
+@sapPrimary5: #7e8a92;
+@sapPrimary6: #1b2631;   // text
+@sapPrimary7: #55636f;   // labels
+
+// Typeface. UI5 picks weights by family name, so each weight is its own family (fonts.less).
+@sapFontFamily: "Inter", Arial, Helvetica, sans-serif;
+@sapFontLightFamily: "Inter", Arial, Helvetica, sans-serif;
+@sapFontSemiboldFamily: "Inter-Semibold", "Inter", Arial, Helvetica, sans-serif;
+@sapFontSemiboldDuplexFamily: "Inter-Semibold", "Inter", Arial, Helvetica, sans-serif;
+@sapFontBoldFamily: "Inter-Bold", "Inter", Arial, Helvetica, sans-serif;
+@sapFontBlackFamily: "Inter-Bold", "Inter", Arial, Helvetica, sans-serif;
+@sapContent_MonospaceFontFamily: Consolas, "Lucida Console", monospace;
+@sapContent_MonospaceBoldFontFamily: Consolas, "Lucida Console", monospace;
+
+// Status: standard meanings; success is a leaf green, clearly apart from the brand
+@sapPositiveColor: #3f7d20;
+@sapSuccessBackground: #f1f8e8;
+@sapInformativeColor: #3b6478;
+@sapInformationBackground: #e8eff2;
+@sapNeutralColor: #7e8a92;
+@sapNeutralBackground: #f0efec;
+
+// Links are underlined because graphite alone looks like ordinary text
+@sapLink_TextDecoration: underline;
+@sapLink_Hover_TextDecoration: none;
+
+// Amber accent: marks the current tab. The menu marker is in ui/webapp/css/style.css
+@sapTab_ForegroundColor: #b87514;
+@sapTab_Selected_Background: #b87514;
+
+// Selection and focus
+@sapContent_FocusColor: #1f2d3a;
+@sapContent_ShadowColor: #1f2d3a;
+@sapButton_Selected_Background: #e9ebee;
+@sapContent_Selected_Hover_Background: #f1f2f4;
+@sapLink_InvertedColor: #f2c879;
+@sapContent_ContrastTextShadow: none;
+
+// Dark slate shell bar, light side navigation
+@sapShellColor: #1f2d3a;
+@sapShell_BorderColor: #1f2d3a;
+@sapShell_Background: #f6f5f2;
+@sapShell_TextColor: #ffffff;
+@sapShell_InteractiveBackground: #2c3e4e;
+@sapShell_InteractiveTextColor: #ffffff;
+@sapShell_InteractiveBorderColor: #7e8a92;
+@sapShell_Hover_Background: #2c3e4e;
+@sapShell_Active_Background: #3a4f62;
+@sapShell_Active_TextColor: #ffffff;
+@sapShell_Selected_Background: #3a4f62;
+@sapShell_Selected_TextColor: #ffffff;
+@sapShell_Selected_Hover_Background: #3a4f62;
+@sapShell_SubBrand_TextColor: #ffffff;
+@sapShell_Navigation_Background: #ffffff;
+@sapShell_Navigation_Hover_Background: #f0eeea;
+@sapShell_Navigation_Active_Background: #e9ebee;
+@sapShell_Navigation_TextColor: #1b2631;
+@sapShell_Navigation_Selected_TextColor: #282d34;
+@sapShell_Navigation_Active_TextColor: #282d34;
+@sapShell_NegativeColor: #ffb4b4;
+@sapShell_CriticalColor: #f2b155;
+@sapShell_PositiveColor: #b4dc98;
+@sapShell_InformativeColor: #b5d3e0;
+@sapShell_NeutralColor: #d5d9dc;
+@sapShell_HeroBanner_Background: #1f2d3a;
+@sapShell_Category_1_Background: #333a42;
+@sapShell_Category_9_Background: #1f2d3a;
+@sapShell_Category_10_Background: #55636f;
+@sapShell_Category_12_Background: #6d5a87;
+@sapShell_Category_15_Background: #2c3e4e;
+@sapAssistant_Color1: #6d5a87;
+
+// Accents, indication and charts that Horizon defines as SAP blues or violets
+@sapAccentColor5: #6d5a87;
+@sapAccentColor6: #333a42;
+@sapAccentColor10: #55636f;
+@sapAccentBackgroundColor5: #ebe6f1;
+@sapAccentBackgroundColor6: #e2e5e9;
+@sapAccentBackgroundColor10: #ebeae6;
+@sapIndicationColor_5: #333a42;
+@sapIndicationColor_5b: #e2e5e9;
+@sapIndicationColor_7: #6d5a87;
+@sapIndicationColor_7b: #ebe6f1;
+@sapIndicationColor_9: #1f2d3a;
+@sapIndicationColor_10b: #ebeae6;
+@sapChart_OrderedColor_1: #333a42;
+@sapChart_OrderedColor_7: #3b6478;
+@sapChart_OrderedColor_11: #6d5a87;
+@sapChart_Neutral: #7e8a92;
+@sapLegendColor6: #333a42;
+@sapLegendColor9: #55636f;
+@sapLegendColor16: #1f2d3a;
+@sapLegendColor19: #3b6478;
+@sapLegendBackgroundColor6: #e2e5e9;
+@sapLegendBackgroundColor9: #f0efec;
+@sapLegendBackgroundColor16: #e9ebee;
+@sapLegendBackgroundColor19: #f4f8f9;
+@sapLegendBackgroundColor20: #ebe6f1;
+
+// Illustrations (empty states)
+@sapContent_Illustrative_Color2: #e0a030;
+@sapContent_Illustrative_Color4: #1f2d3a;
+@sapContent_Illustrative_Color5: #b4b8b8;
+@sapContent_Illustrative_Color6: #dedcd6;
+@sapContent_Illustrative_Color13: #333a42;
+@sapContent_Illustrative_Color14: #282d34;
+@sapContent_Illustrative_Color20: #f2d9a6;
+@sapContent_Illustrative_Color21: #b87514;
+@sapContent_Illustrative_Color22: #1f2d3a;

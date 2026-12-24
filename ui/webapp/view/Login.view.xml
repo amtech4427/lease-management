@@ -1,0 +1,19 @@
+<mvc:View controllerName="lease.ui.controller.Login" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" height="100%">
+	<Page showHeader="false" class="leaseLogin">
+		<FlexBox height="100%" alignItems="Center" justifyContent="Center">
+			<VBox class="leaseLoginCard">
+				<Image src="branding/logo" visible="{= ${session>/brand/asksClient} !== true }" decorative="true" class="leaseLoginLogo sapUiSmallMarginBottom" />
+				<Text text="{session>/brand/name}" />
+				<Title text="{i18n>loginTitle}" level="H1" titleStyle="H2" class="sapUiSmallMarginBottom" />
+				<MessageStrip id="message" type="Error" showIcon="true" visible="false" class="sapUiSmallMarginBottom" />
+				<Label text="{i18n>clientCode}" labelFor="client" visible="{= ${session>/brand/asksClient} === true }" />
+				<Input id="client" submit=".onSignIn" maxLength="60" description="" class="sapUiTinyMarginBottom" visible="{= ${session>/brand/asksClient} === true }" />
+				<Label text="{i18n>email}" labelFor="email" required="true" />
+				<Input id="email" type="Email" autocomplete="true" submit=".onSignIn" class="sapUiTinyMarginBottom" />
+				<Label text="{i18n>password}" labelFor="password" required="true" />
+				<Input id="password" type="Password" submit=".onSignIn" class="sapUiSmallMarginBottom" />
+				<Button id="signIn" text="{i18n>signIn}" type="Emphasized" width="100%" press=".onSignIn" />
+			</VBox>
+		</FlexBox>
+	</Page>
+</mvc:View>

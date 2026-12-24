@@ -1,0 +1,12 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:base="lease.ui.base">
+	<!-- The whole selection as one bar, with its numbers in words -->
+	<VBox class="leaseBarBox" visible="{= !!${list>/percent} }">
+		<base:OccupancyBar percent="{list>/percent}" description="{ parts: [{ value: 'leased' }, 'list>/percent', 'list>/area'], formatter: '.shareText' }" />
+		<FlexBox wrap="Wrap" columnGap="1.5rem" rowGap="0.25rem" class="sapUiTinyMarginTop">
+			<Text class="leaseKey leaseIs-leased" text="{ parts: [{ value: 'leased' }, 'list>/percent', 'list>/area'], formatter: '.shareText' }" />
+			<Text class="leaseKey leaseIs-reserved" text="{ parts: [{ value: 'reserved' }, 'list>/percent', 'list>/area'], formatter: '.shareText' }" />
+			<Text class="leaseKey leaseIs-unavailable" text="{ parts: [{ value: 'unavailable' }, 'list>/percent', 'list>/area'], formatter: '.shareText' }" />
+			<Text class="leaseKey leaseIs-vacant" text="{ parts: [{ value: 'vacant' }, 'list>/percent', 'list>/area'], formatter: '.shareText' }" />
+		</FlexBox>
+	</VBox>
+</core:FragmentDefinition>

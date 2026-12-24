@@ -1,0 +1,6 @@
+{
+  "sEntity": "Theme",
+  "sId": "lease_theme",
+  "oExtends": "sap_horizon",
+  "sVendor": "Lease Management"
+}

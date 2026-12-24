@@ -1,0 +1,17 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:grid="sap.ui.layout.cssgrid">
+	<VBox width="100%">
+		<Text text="{i18n>noWork}" visible="{= ${work>/isLoaded} === true &amp;&amp; ${work>/kinds}.length === 0 }" class="sapUiSmallMarginTopBottom" />
+		<grid:CSSGrid gridTemplateColumns="repeat(auto-fill, minmax(min(20rem, 100%), 1fr))" gridGap="1rem 2rem" items="{work>/kinds}">
+			<VBox width="100%">
+				<Title text="{ parts: ['work>kind', 'work>total'], formatter: '.workTitle' }" level="H3" titleStyle="H6" wrapping="true" />
+				<List items="{ path: 'work>items', templateShareable: false }" showSeparators="Inner">
+					<StandardListItem
+						title="{work>name}" description="{ parts: ['work>resource', 'work>code', 'work>versionNo', 'work>changeKind'], formatter: '.workDocument' }"
+						type="Navigation" press=".onWorkItem" wrapping="true"
+						info="{ parts: ['work>kind', 'work>dueOn'], formatter: '.workDate' }" infoState="{ parts: ['work>kind', 'work>dueOn'], formatter: '.workState' }" />
+				</List>
+				<Link text="{i18n>moreWork}" press=".onMoreWork" visible="{ parts: ['work>items', 'work>total', 'work>kind'], formatter: '.hasMore' }" class="sapUiTinyMarginTop" />
+			</VBox>
+		</grid:CSSGrid>
+	</VBox>
+</core:FragmentDefinition>

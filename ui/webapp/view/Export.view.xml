@@ -1,0 +1,60 @@
+<mvc:View
+	controllerName="lease.ui.controller.Export"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page" busy="{list>/busy}" busyIndicatorDelay="300">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:breadcrumbs>
+					<Breadcrumbs currentLocationText="{= ${list>/isNew} ? ${i18n>one_exports} : ${list>/code} }"><Link text="{i18n>res_exports}" press=".toList" /></Breadcrumbs>
+				</f:breadcrumbs>
+				<f:heading><Title id="title" text="{= ${list>/isNew} ? ${i18n>one_exports} : ${list>/code} }" level="H1" /></f:heading>
+				<f:actions>
+					<Button id="createButton" text="{i18n>createExport}" type="Emphasized" press=".onCreate" visible="{= ${list>/canExport} === true }" />
+					<Button id="csvButton" text="{i18n>downloadCsv}" icon="sap-icon://download" press=".onCsv" visible="{= !!${list>/id} }" />
+					<Button id="excelButton" text="{i18n>downloadExcel}" icon="sap-icon://download" press=".onExcel" visible="{= !!${list>/id} }" />
+					<Button id="acceptButton" text="{i18n>markAccepted}" press=".onAccepted" visible="{= ${list>/canAnswer} === true }" />
+					<Button id="rejectButton" text="{i18n>markRejected}" press=".onRejected" visible="{= ${list>/canAnswer} === true }" />
+					<Button id="cancelButton" text="{i18n>cancelExport}" press=".onCancelExport" visible="{= ${list>/canCancel} === true }" />
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<VBox>
+					<FlexBox id="form" wrap="Wrap" columnGap="1rem" rowGap="0.5rem" visible="{list>/isNew}">
+						<VBox class="leaseFilter">
+							<Label text="{i18n>field_companyCodeId}" />
+							<Text id="company" text="{list>/companyCodeIdText}" class="leaseFact" />
+						</VBox>
+						<VBox class="leaseFilter">
+							<Label text="{i18n>field_postedUpTo}" labelFor="postedUpTo" />
+							<DatePicker id="postedUpTo" width="100%" value="{list>/postedUpTo}" valueFormat="yyyy-MM-dd" displayFormat="medium" change=".onInput" />
+						</VBox>
+					</FlexBox>
+					<FlexBox id="facts" wrap="Wrap" columnGap="3rem" rowGap="1rem" visible="{= !${list>/isNew} }">
+						<VBox>
+							<Label text="{i18n>field_exportStatus}" />
+							<ObjectStatus class="sapMObjectStatusLarge" text="{ path: 'list>/status', formatter: '.exportStatusText' }" state="{ path: 'list>/status', formatter: '.formatter.erpState' }" icon="{ path: 'list>/status', formatter: '.formatter.erpIcon' }" />
+						</VBox>
+						<VBox><Label text="{i18n>field_totalAmount}" /><ObjectNumber class="sapMObjectNumberLarge" number="{ parts: ['list>/totalAmount', 'list>/decimals'], formatter: '.formatter.money' }" unit="{list>/currencyCode}" /></VBox>
+						<VBox><Label text="{i18n>field_companyCodeId}" /><Text text="{list>/companyCodeIdText}" /></VBox>
+						<VBox><Label text="{i18n>field_createdOn}" /><Text text="{ path: 'list>/createdAt', formatter: '.formatter.dateTime' }" /></VBox>
+					</FlexBox>
+				</VBox>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<VBox>
+				<MessageStrip text="{i18n>exportPreviewText}" showIcon="true" class="sapUiSmallMarginBottom" visible="{list>/isNew}" />
+				<MessageStrip id="next" text="{i18n>exportNext}" showIcon="true" class="sapUiSmallMarginBottom" visible="{= ${list>/canAnswer} === true }" />
+				<core:Fragment fragmentName="lease.ui.view.Problems" type="XML" />
+				<core:Fragment fragmentName="lease.ui.view.Journals" type="XML" />
+				<core:Fragment fragmentName="lease.ui.view.FinanceHistory" type="XML" />
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

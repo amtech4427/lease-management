@@ -1,0 +1,67 @@
+<mvc:View
+	controllerName="lease.ui.controller.BuildingOccupancy"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:base="lease.ui.base"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:breadcrumbs>
+					<Breadcrumbs currentLocationText="{list>/code}"><Link text="{i18n>occupancy}" press=".onBack" /></Breadcrumbs>
+				</f:breadcrumbs>
+				<f:heading><Title text="{list>/name}" level="H1" /></f:heading>
+				<f:actions><Button text="{i18n>openBuilding}" press=".onBuilding" /></f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<FlexBox wrap="Wrap" alignItems="End" columnGap="2rem" rowGap="1rem">
+					<core:Fragment fragmentName="lease.ui.view.Day" type="XML" />
+					<core:Fragment fragmentName="lease.ui.view.Legend" type="XML" />
+				</FlexBox>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<VBox>
+			<VBox class="leasePlanBox sapUiMediumMarginBottom" visible="{= ${list>/plan}.length > 0 }">
+				<Title text="{i18n>floorPlan}" level="H2" />
+				<Text text="{i18n>floorPlanText}" class="leaseQuiet sapUiTinyMarginTop sapUiSmallMarginBottom" />
+				<base:FloorPlan id="plan" spaces="{list>/plan}" label="{i18n>floorPlan}" noFloorText="{i18n>noFloor}" press=".onSpace" />
+			</VBox>
+			<Table
+				id="table" items="{ path: 'list>/items', sorter: { path: 'floorOrder', group: '.floorGroup' } }" noDataText="{i18n>nothingYet}"
+				popinLayout="GridSmall" fixedLayout="false" contextualWidth="Auto" ariaLabelledBy="tableTitle" busy="{list>/busy}" busyIndicatorDelay="300">
+				<headerToolbar>
+					<OverflowToolbar><Title id="tableTitle" text="{list>/title}" level="H2" /></OverflowToolbar>
+				</headerToolbar>
+				<columns>
+					<Column><Text text="{i18n>field_spaceId}" /></Column>
+					<Column><Text text="{i18n>occupancy}" /></Column>
+					<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colHeldBy}" /></Column>
+					<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colUntil}" /></Column>
+					<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>field_spaceTypeId}" /></Column>
+					<Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_area}" /></Column>
+					<Column hAlign="End" minScreenWidth="Desktop" demandPopin="true" visible="{= ${list>/showsRates} !== false }"><Text text="{i18n>field_askingRent}" /></Column>
+				</columns>
+				<ColumnListItem type="Navigation" vAlign="Middle" press=".onOpen">
+					<ObjectIdentifier title="{list>name}" text="{list>code}" />
+					<ObjectStatus
+						text="{ path: 'list>status', formatter: '.spaceStatusText' }" state="{ path: 'list>status', formatter: '.formatter.spaceState' }"
+						icon="{ path: 'list>status', formatter: '.formatter.spaceIcon' }" />
+					<VBox>
+						<Text text="{ parts: ['list>tenant', 'list>reason'], formatter: '.holderText' }" />
+						<Link text="{= ${list>contractCode} || ${list>offerCode} }" visible="{= !!(${list>contractId} || ${list>offerId}) }" press=".onHolder" />
+					</VBox>
+					<Text text="{ parts: ['list>status', 'list>heldTo', 'list>freeUntil'], formatter: '.untilText' }" />
+					<Text text="{list>type}" />
+					<Text text="{ path: 'list>area', formatter: '.areaText' }" />
+					<Text text="{ parts: ['list>askingRent', 'list>decimals', 'list>currencyCode', 'list>hidden'], formatter: '.askingRentText' }" />
+				</ColumnListItem>
+			</Table>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,36 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<VBox>
+		<Table
+			id="conditionsTable" items="{lease>/terms/conditions}" noDataText="{i18n>noConditions}" popinLayout="GridSmall" contextualWidth="Auto" fixedLayout="false">
+			<headerToolbar>
+				<OverflowToolbar>
+					<Title text="{i18n>sectionConditions} ({= ${lease>/terms/conditions}.length || 0 })" level="H3" />
+					<ToolbarSpacer />
+					<Button id="addCondition" text="{i18n>add}" tooltip="{i18n>addCondition}" icon="sap-icon://add" type="Transparent" press=".onAddCondition" visible="{view>/editing}" enabled="{= !!${lease>/companyKey} }" />
+				</OverflowToolbar>
+			</headerToolbar>
+			<columns>
+				<Column><Text text="{i18n>condition}" /></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colAmount}" /></Column>
+				<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colBillingTerms}" /></Column>
+				<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>colIncrease}" /></Column>
+				<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>colTax}" /></Column>
+				<Column width="3rem" visible="{view>/editing}"><Text text="" /></Column>
+			</columns>
+			<ColumnListItem
+				vAlign="Middle" type="{= ${view>/editing} &amp;&amp; !${lease>isOver} ? 'Navigation' : 'Inactive' }" press=".onEditCondition"
+				highlight="{= ${lease>error} ? 'Error' : 'None' }">
+				<VBox>
+					<ObjectIdentifier title="{lease>conditionTypeIdText}" text="{ path: 'lease>', formatter: '.conditionPlace' }" />
+					<ObjectStatus text="{i18n>conditionOver}" icon="sap-icon://history" visible="{= !!${lease>isOver} }" />
+					<ObjectStatus text="{lease>error}" state="Error" icon="sap-icon://error" visible="{= !!${lease>error} }" />
+				</VBox>
+				<Text text="{ path: 'lease>', formatter: '.conditionAmount' }" renderWhitespace="true" />
+				<Text text="{ path: 'lease>', formatter: '.conditionBilling' }" renderWhitespace="true" />
+				<Text text="{ path: 'lease>', formatter: '.conditionIncrease' }" renderWhitespace="true" />
+				<Text text="{ path: 'lease>', formatter: '.conditionTax' }" renderWhitespace="true" />
+				<Button icon="sap-icon://delete" type="Transparent" tooltip="{i18n>remove}" press=".onRemoveCondition" visible="{= !${lease>isOver} }" />
+			</ColumnListItem>
+		</Table>
+	</VBox>
+</core:FragmentDefinition>

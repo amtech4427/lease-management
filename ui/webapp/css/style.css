@@ -1,0 +1,211 @@
+/* Only what the theme does not cover: the sign-in page and small layout helpers. */
+html, body { height: 100%; }
+
+.leaseLogin { background: var(--sapBackgroundColor); }
+.leaseLoginCard.leaseLoginCard.sapMFlexBox {
+	width: min(26rem, calc(100vw - 2rem));
+	background: var(--sapTile_Background);
+	border-radius: 1rem;
+	border-top: 0.375rem solid var(--sapTab_ForegroundColor);
+	box-shadow: var(--sapContent_Shadow1);
+	padding: 2rem;
+	box-sizing: border-box;
+}
+.leaseLoginLogo { width: 3rem; height: 3rem; }
+.leaseFilter { flex: 1 1 13rem; max-width: 20rem; }
+/* Text among entry fields, in the middle of their height. */
+.leaseFact { min-height: 2.25rem; display: flex; align-items: center; }
+.leaseFilterRest { flex: 100 1 20rem; }
+.leasePreLine { white-space: pre-line; }
+
+/* The theme fixes these two colors at build time; read them live so a client's brand color applies. */
+.sapTntNL .sapTntNLISelected.sapTntNLISelected:not(.sapTntNLIDisabled):not(#x) {
+	background-image: linear-gradient(0deg, var(--sapTab_ForegroundColor), var(--sapTab_ForegroundColor));
+}
+.sapUiLocalBusyIndicatorAnimation.sapUiLocalBusyIndicatorAnimation > div::before { background: var(--sapHighlightColor); }
+
+/* The saved view's name sits under the page title, so it is smaller than the title. */
+.sapMVarMngmtTitle.sapMVarMngmtTitle:not(#x) { font-size: 1rem; }
+
+/* Occupancy: one bar, and a legend that says the same in words. Vacant is the empty part of the bar. */
+.leaseBar {
+	display: flex; gap: 2px; height: 0.75rem; min-width: 6rem; box-sizing: border-box; overflow: hidden;
+	border: 1px solid var(--sapChart_Neutral); border-radius: 0.25rem; background: var(--sapTile_Background);
+}
+.leaseBarPart { min-width: 2px; }
+.leaseBarBox { flex: 1 1 24rem; min-width: 0; }
+.leaseKey::before {
+	content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; margin-inline-end: 0.5rem; vertical-align: -0.1rem; box-sizing: border-box;
+	border: 1px solid var(--sapChart_Neutral); border-radius: 0.125rem;
+}
+.leaseBarPart.leaseIs-leased, .leaseTowerFloor > .leaseIs-leased, .leaseKey.leaseIs-leased::before { background: var(--sapChart_OrderedColor_1); }
+/* This amber stays when a client has a brand color, so reserved never looks like leased. */
+.leaseBarPart.leaseIs-reserved, .leaseTowerFloor > .leaseIs-reserved, .leaseKey.leaseIs-reserved::before { background: var(--sapContent_Illustrative_Color2); }
+.leaseBarPart.leaseIs-unavailable, .leaseTowerFloor > .leaseIs-unavailable, .leaseKey.leaseIs-unavailable::before {
+	background: repeating-linear-gradient(45deg, var(--sapChart_Neutral) 0 2px, var(--sapTile_Background) 2px 4px);
+}
+
+/* Digits of one width, so amounts line up in columns. */
+.sapMListTbl, .sapMLIB, .sapMObjectNumber { font-variant-numeric: tabular-nums; }
+.leaseQuiet.leaseQuiet { color: var(--sapContent_LabelColor); }
+
+/* Buildings drawn small on the start page. They stand on one line; lower buildings are lower. */
+.leaseTowers { padding: 0 1rem 1rem; box-sizing: border-box; }
+.leaseTowerRow { margin-inline: -0.5rem; }
+.leaseTower {
+	display: flex; flex-direction: column; width: 100%; min-width: 0; max-width: 16rem; box-sizing: border-box; padding: 0.5rem; border: 0; border-radius: 0.5rem; background: none;
+	font: var(--sapFontSize) var(--sapFontFamily); color: var(--sapTextColor); text-align: start; cursor: pointer;
+}
+.leaseTower:hover, .leaseTower:active { background: var(--sapList_Hover_Background); }
+.leaseTower:focus-visible, .leasePlanSpace:focus-visible { outline: 2px solid var(--sapContent_FocusColor); outline-offset: 2px; }
+.leaseTowerFloors {
+	display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; height: 7rem; margin-bottom: 0.5rem; overflow: hidden; border-bottom: 2px solid var(--sapChart_Neutral);
+}
+.leaseTowerHigh { gap: 0; }
+@media (max-width: 599px) { .leaseTowerFloors { height: 4rem; } .leaseTowerLow { gap: 1px; } }
+.leaseTowerFloor { display: flex; gap: 2px; flex: 0 1 0.75rem; min-height: 1px; }
+.leaseTowerFloor > span { flex-basis: 0; min-width: 1px; box-sizing: border-box; border: 1px solid var(--sapChart_Neutral); background: var(--sapTile_Background); }
+.leaseTowerTitle { overflow-wrap: anywhere; }
+.leaseTowerText { margin-top: 0.25rem; color: var(--sapContent_LabelColor); font-size: var(--sapFontSmallSize); font-variant-numeric: tabular-nums; }
+
+/* The floors of one building. Spaces too narrow for their name go on to a second line of the floor. */
+.leasePlanBox.leasePlanBox.sapMFlexBox { padding: 1rem; box-sizing: border-box; border-radius: 0.75rem; background: var(--sapTile_Background); }
+.leasePlanFloor { display: flex; align-items: center; gap: 1rem; padding-block: 2px; }
+.leasePlanName { flex: 0 0 7rem; font: var(--sapFontSize) var(--sapFontFamily); overflow-wrap: anywhere; color: var(--sapContent_LabelColor); }
+.leasePlanStrip { flex: 1 1 0; min-width: 0; }
+.leasePlanSpaces { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.leasePlanSpace {
+	display: flex; flex-direction: column; justify-content: center; flex-basis: 0; min-width: 4.5rem; height: 3rem; box-sizing: border-box; padding: 0.25rem 0.5rem;
+	border: 1px solid var(--sapChart_Neutral); border-radius: 0.25rem; background: var(--sapTile_Background); color: var(--sapTextColor);
+	font: var(--sapFontSmallSize)/1.25 var(--sapFontFamily); text-align: start; cursor: pointer;
+}
+.leasePlanSpace > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.leasePlanTitle { font-family: var(--sapFontSemiboldFamily); }
+.leasePlanSpace:hover { border-color: var(--sapTextColor); box-shadow: inset 0 0 0 1px var(--sapTextColor); }
+.leasePlanSpace.leaseIs-leased { border-color: var(--sapChart_OrderedColor_1); background: var(--sapChart_OrderedColor_1); color: var(--sapContent_ContrastTextColor); }
+.leasePlanSpace.leaseIs-leased:hover { box-shadow: inset 0 0 0 2px var(--sapContent_ContrastTextColor); }
+.leasePlanSpace.leaseIs-reserved { background: var(--sapContent_Illustrative_Color2); }
+/* Hatched at the edge only: lines behind words are hard to read. */
+.leasePlanSpace.leaseIs-unavailable {
+	padding-inline-start: 1rem;
+	background: repeating-linear-gradient(45deg, var(--sapChart_Neutral) 0 2px, var(--sapTile_Background) 2px 4px) left / 0.5rem 100% no-repeat, var(--sapTile_Background);
+}
+@media (max-width: 599px) { .leasePlanFloor { flex-direction: column; align-items: stretch; gap: 0.25rem; padding-block: 0.375rem; } .leasePlanName, .leasePlanStrip { flex: none; } }
+
+/* Report figures: headings and the first column stay in view while the rest scrolls. */
+.leaseReport {
+	overflow: auto; max-height: 70vh; box-sizing: border-box; border: 1px solid var(--sapList_BorderColor); border-radius: 0.5rem; background: var(--sapList_Background);
+	font: var(--sapFontSize) var(--sapFontFamily); color: var(--sapList_TextColor);
+}
+.leaseReport:focus-visible { outline: 2px solid var(--sapContent_FocusColor); outline-offset: 1px; }
+.leaseReport table { border-collapse: separate; border-spacing: 0; min-width: 100%; }
+.leaseReport th, .leaseReport td { padding: 0.5rem 0.75rem; text-align: start; border-bottom: 1px solid var(--sapList_BorderColor); vertical-align: top; }
+.leaseReport thead { position: sticky; top: 0; z-index: 2; }
+.leaseReport thead th { background: var(--sapList_HeaderBackground); color: var(--sapList_HeaderTextColor); font-family: var(--sapFontBoldFamily); white-space: nowrap; }
+.leaseReport td:not(.leaseNumber):not(.leaseShort) { min-width: 9rem; }
+.leaseReport tbody th { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--sapList_Background); font-weight: normal; min-width: 10rem; max-width: 20rem; }
+.leaseReport .leaseNumber { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.leaseReport .leaseShort { white-space: nowrap; }
+.leaseReport .leaseSum > * { background: var(--sapList_FooterBackground); font-family: var(--sapFontBoldFamily); font-weight: bold; }
+@media (max-width: 599px) { .leaseReport tbody th { min-width: 7rem; max-width: 9rem; } }
+
+/* Report builder: fields beside the areas they are dragged into. */
+.leaseTile { height: 100%; }
+.leaseBuilder.leaseBuilder { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.leaseCanvas { min-width: 0; }
+.leasePaletteList { max-height: 65vh; }
+.leasePalette [draggable="true"], .leaseZone [draggable="true"] { cursor: grab; }
+.leaseZone { min-height: 9rem; box-sizing: border-box; border: 1px dashed var(--sapField_BorderColor); border-radius: 0.5rem; background: var(--sapTile_Background); overflow: hidden; }
+@media (max-width: 899px) {
+	.leaseBuilder.leaseBuilder { grid-template-columns: minmax(0, 1fr); }
+	.leasePaletteList { max-height: 16rem; }
+}
+
+/* Template editor: the text on the left, what it becomes on the right. */
+.leaseTemplate.leaseTemplate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.leaseTemplateText, .leaseTemplateSide { min-width: 0; }
+.leaseEditor { position: relative; }
+.leaseEditorScroll {
+	display: grid; max-height: 65vh; overflow: auto; box-sizing: border-box; border: 1px solid var(--sapField_BorderColor); border-radius: var(--sapField_BorderCornerRadius);
+	background: var(--sapField_Background);
+}
+.leaseEditorScroll:focus-within { outline: 2px solid var(--sapContent_FocusColor); outline-offset: -1px; }
+.leaseEditorError .leaseEditorScroll { border-color: var(--sapField_InvalidColor); background: var(--sapField_InvalidBackground); }
+/* Both layers share every property that decides where a letter goes. */
+.leaseEditorMarks, .leaseEditorText {
+	grid-area: 1 / 1; box-sizing: border-box; width: 100%; min-height: 28rem; margin: 0; padding: 0.75rem 1rem; border: 0; letter-spacing: normal;
+	font: var(--sapFontSize)/1.6 var(--sapFontFamily); white-space: pre-wrap; overflow-wrap: break-word; text-align: start; tab-size: 4;
+}
+.leaseEditorMarks { color: var(--sapField_TextColor); }
+.leaseEditorText { height: 100%; resize: none; overflow: hidden; outline: none; background: transparent; color: transparent; caret-color: var(--sapField_TextColor); }
+.leaseEditorText::placeholder { color: var(--sapField_PlaceholderTextColor); }
+.leaseMarkHeading { color: var(--sapHighlightColor); }
+.leaseMarkField { color: var(--sapLinkColor); background: var(--sapNeutralBackground); border-radius: 0.25rem; box-shadow: 0 0 0 1px var(--sapNeutralBorderColor); }
+.leaseMarkWrong { color: var(--sapNegativeTextColor); text-decoration: underline wavy; }
+.leaseSuggestions {
+	position: absolute; z-index: 10; width: min(24rem, 100%); max-height: 16rem; overflow: auto; margin: 0; padding: 0.25rem; box-sizing: border-box; list-style: none;
+	background: var(--sapGroup_ContentBackground); border-radius: 0.5rem; box-shadow: var(--sapContent_Shadow2); font: var(--sapFontSize) var(--sapFontFamily); color: var(--sapList_TextColor);
+}
+.leaseSuggestions[hidden] { display: none; }
+.leaseSuggestion { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0.75rem; border-radius: 0.25rem; cursor: pointer; }
+.leaseSuggestion code { color: var(--sapContent_LabelColor); font-size: var(--sapFontSmallSize); white-space: nowrap; }
+.leaseSuggestion:hover { background: var(--sapList_Hover_Background); }
+.leaseSuggestion[aria-selected="true"] { background: var(--sapList_SelectionBackgroundColor); box-shadow: inset 0 0 0 1px var(--sapList_SelectionBorderColor); }
+.leasePreviewBox { height: 65vh; }
+.leasePreview { width: 100%; height: 100%; box-sizing: border-box; border: 1px solid var(--sapGroup_ContentBorderColor); border-radius: 0.5rem; background: var(--sapTile_Background); }
+@media (max-width: 1099px) { .leaseTemplate.leaseTemplate { grid-template-columns: minmax(0, 1fr); } }
+
+/* API library */
+.leaseEndpoint.leaseEndpoint { padding-block: 0.5rem; }
+.leaseCode { display: block; font-family: Consolas, Menlo, monospace; padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--sapBackgroundColor); overflow-wrap: anywhere; }
+.leaseLibrarySearch.leaseLibrarySearch { max-width: 24rem; }
+
+/* Approval workflow: from left to right on wide screens, from top to bottom on phones. */
+.leaseFlowBox { min-width: 0; }
+.leaseFlow { display: flex; align-items: center; overflow-x: auto; padding: 1rem; border: 1px solid var(--sapList_BorderColor); border-radius: 0.75rem; background: var(--sapTile_Background); box-sizing: border-box; }
+.leaseFlowEnd { flex: none; padding: 0.375rem 0.75rem; border-radius: 1rem; background: var(--sapList_HeaderBackground); font: var(--sapFontSize) var(--sapFontFamily); color: var(--sapContent_LabelColor); }
+.leaseFlowGap { flex: 1 0 2rem; max-width: 4rem; align-self: stretch; min-height: 5rem; display: flex; align-items: center; }
+.leaseFlowGap::before { content: ""; flex: 1; height: 2px; background: var(--sapChart_Neutral); }
+.leaseFlowStage { flex: none; display: flex; flex-direction: column; gap: 0.5rem; width: 11rem; }
+.leaseFlowBeside, .leaseFlowHint { font: var(--sapFontSmallSize) var(--sapFontFamily); color: var(--sapContent_LabelColor); }
+.leaseFlowStep {
+	display: flex; flex-direction: column; gap: 0.125rem; width: 100%; box-sizing: border-box; padding: 0.625rem 0.75rem; border: 1px solid var(--sapChart_Neutral); border-radius: 0.5rem;
+	background: var(--sapTile_Background); color: var(--sapTextColor); font: var(--sapFontSize)/1.3 var(--sapFontFamily); text-align: start; overflow-wrap: anywhere; cursor: pointer;
+}
+.leaseFlowStep:hover { border-color: var(--sapTextColor); }
+.leaseFlowPlain, .leaseFlowPlain:hover { cursor: default; border-color: var(--sapChart_Neutral); }
+.leaseFlowName { font-family: var(--sapFontSemiboldFamily); }
+.leaseFlowDecider, .leaseFlowNote { font-size: var(--sapFontSmallSize); color: var(--sapContent_LabelColor); }
+.leaseFlowNote:empty { display: none; }
+.leaseFlowSelected, .leaseFlowSelected:hover { border-color: var(--sapSelectedColor); box-shadow: inset 0 0 0 1px var(--sapSelectedColor); }
+.leaseFlowAdded { border-style: dashed; }
+.leaseFlowOff { background: none; border-style: dotted; }
+.leaseFlow-approved { border-color: var(--sapPositiveColor); }
+.leaseFlow-returned { border-color: var(--sapCriticalColor); }
+.leaseFlow-rejected { border-color: var(--sapNegativeColor); }
+.leaseFlowStep:focus-visible, .leaseFlowNew:focus-visible { outline: 2px solid var(--sapContent_FocusColor); outline-offset: 2px; }
+.leaseFlowPalette { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
+.leaseFlowNew {
+	padding: 0.375rem 0.75rem; border: 1px dashed var(--sapField_BorderColor); border-radius: 0.5rem; background: var(--sapTile_Background); color: var(--sapTextColor); font: var(--sapFontSize) var(--sapFontFamily); cursor: grab;
+}
+.leaseFlowNew:hover { border-color: var(--sapTextColor); }
+.leaseFlowDragging .leaseFlowGap { flex-basis: 3rem; }
+.leaseFlowGap.leaseFlowHere::before { height: 100%; border-radius: 0.5rem; background: var(--sapSelectedColor); }
+.leaseFlowStage.leaseFlowHere { outline: 2px dashed var(--sapSelectedColor); outline-offset: 4px; border-radius: 0.5rem; }
+.leaseFlowEditor.leaseFlowEditor { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.5rem; align-items: start; }
+.leaseFlowDrawing { min-width: 0; }
+.leaseFlowSettings { box-sizing: border-box; padding: 1rem; border: 1px solid var(--sapList_BorderColor); border-radius: 0.75rem; background: var(--sapTile_Background); }
+@media (max-width: 1439px) { .leaseFlowEditor.leaseFlowEditor { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) {
+	.leaseFlow { flex-direction: column; align-items: stretch; }
+	.leaseFlowEnd { text-align: center; }
+	.leaseFlowGap { flex: 0 0 1.5rem; max-width: none; min-height: 0; justify-content: center; }
+	.leaseFlowGap::before { flex: none; width: 2px; height: 100%; }
+	.leaseFlowStage { width: 100%; }
+}
+
+/* The icons of the top bar are white, so the light hover color of other buttons would hide them. */
+.sapTntToolHeader .sapMBarChild.sapMBtn.sapMBtn:hover:not(.sapMBtnDisabled) > span.sapMBtnInner.sapMBtnTransparent.sapMBtnHoverable:not(.sapMBtnActive) { background: var(--sapShell_Hover_Background); }
+.leaseReport .leaseLink { color: var(--sapLinkColor); text-decoration: none; }
+.leaseReport .leaseLink:hover { color: var(--sapLink_Hover_Color); text-decoration: underline; }
+.leaseHint.leaseHint { font-size: var(--sapFontSmallSize); color: var(--sapContent_LabelColor); }

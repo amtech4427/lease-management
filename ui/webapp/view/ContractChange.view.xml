@@ -1,0 +1,159 @@
+<mvc:View
+	controllerName="lease.ui.controller.ContractChange"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.ui.layout.form"
+	xmlns:lease="lease.ui.base"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:uxap="sap.uxap">
+	<uxap:ObjectPageLayout id="objectPage" upperCaseAnchorBar="false" showFooter="{view>/editing}" busy="{view>/busy}" busyIndicatorDelay="300">
+		<uxap:headerTitle>
+			<uxap:ObjectPageDynamicHeaderTitle>
+				<uxap:breadcrumbs>
+					<Breadcrumbs currentLocationText="{view>/place}">
+						<Link text="{i18n>res_contracts}" press=".toList" />
+						<Link id="contractLink" text="{lease>/code}" press=".toContract" />
+					</Breadcrumbs>
+				</uxap:breadcrumbs>
+				<uxap:heading><Title text="{view>/title}" level="H1" wrapping="true" /></uxap:heading>
+				<uxap:snappedTitleOnMobile><Title text="{view>/title}" /></uxap:snappedTitleOnMobile>
+				<uxap:expandedContent><Text text="{view>/subtitle}" /></uxap:expandedContent>
+				<uxap:snappedContent><Text text="{view>/subtitle}" /></uxap:snappedContent>
+				<uxap:actions>
+					<Button id="approveButton" text="{i18n>approveOffer}" type="Emphasized" press=".onApprove" visible="{= ${lease>/canApprove} === true }" />
+					<Button id="returnButton" text="{i18n>returnOffer}" press=".onReturn" visible="{= ${lease>/canDecide} === true }" />
+					<Button id="rejectButton" text="{i18n>rejectOffer}" press=".onReject" visible="{= ${lease>/canDecide} === true }" />
+					<Button id="submitButton" text="{i18n>submitOffer}" type="Emphasized" press=".onSubmit" visible="{= ${lease>/canSubmit} === true &amp;&amp; !${view>/editing} }" />
+					<Button id="editButton" text="{i18n>edit}" press=".onEdit" visible="{= ${lease>/canEdit} === true &amp;&amp; !${view>/editing} }" />
+					<Button id="activateButton" text="{i18n>activateChange}" type="Emphasized" press=".onActivate" visible="{= ${lease>/canActivate} === true &amp;&amp; ${lease>/isSigned} === true }" />
+					<Button id="signedButton" text="{i18n>addSignedCopy}" type="Emphasized" press=".onAddSigned" visible="{= ${lease>/canActivate} === true &amp;&amp; ${lease>/isSigned} !== true }" />
+					<Button id="printButton" text="{i18n>printChange}" icon="sap-icon://print" press=".onPrint" visible="{= !!${lease>/id} &amp;&amp; (${lease>/hidden} || []).length === 0 &amp;&amp; !${view>/editing} }" />
+					<Button id="cancelChangeButton" text="{i18n>cancelChange}" press=".onCancelChange" visible="{= ${lease>/canCancel} === true &amp;&amp; !${view>/editing} }" />
+				</uxap:actions>
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+		<uxap:headerContent>
+			<VBox>
+				<MessageStrip id="nextStep" text="{view>/nextStep}" showIcon="true" class="sapUiSmallMarginBottom" visible="{= !!${view>/nextStep} &amp;&amp; !${view>/editing} }" />
+				<MessageStrip id="taken" text="{view>/takenText}" type="Warning" showIcon="true" class="sapUiSmallMarginBottom" visible="{= !!${view>/takenText} }" />
+				<MessageStrip id="posted" text="{view>/postedText}" type="Warning" showIcon="true" class="sapUiSmallMarginBottom" visible="{= !!${view>/postedText} }" />
+				<FlexBox wrap="Wrap" columnGap="3rem" rowGap="1rem">
+					<VBox>
+						<Label text="{i18n>field_offerStatus}" />
+						<ObjectStatus
+							id="status" class="sapMObjectStatusLarge" text="{ parts: ['lease>/status', 'lease>/isCurrent'], formatter: '.statusText' }"
+							state="{ path: 'lease>/status', formatter: '.formatter.changeState' }" icon="{ path: 'lease>/status', formatter: '.formatter.changeIcon' }" />
+					</VBox>
+					<VBox><Label text="{i18n>field_partnerId}" /><Link id="partnerLink" text="{lease>/partnerName}" wrapping="true" press=".openRecordOf('partners', ${lease>/partnerId})" visible="{= ${session>/pages/partners} === true }" /><Text text="{lease>/partnerName}" visible="{= ${session>/pages/partners} !== true }" /></VBox>
+					<VBox><Label text="{i18n>field_effectiveFrom}" /><Text text="{ path: 'lease>/effectiveFrom', formatter: '.formatter.date' }" /></VBox>
+					<VBox visible="{= (${lease>/hidden} || []).indexOf('rent') === -1 }"><Label text="{i18n>scheduleTotalRent}" /><ObjectNumber class="sapMObjectNumberLarge" number="{view>/totals/rent}" unit="{lease>/terms/currencyCode}" /></VBox>
+					<VBox><Label text="{i18n>groupLease}" /><Text text="{view>/periodText}" /></VBox>
+					<VBox visible="{= !!${lease>/signedOn} }"><Label text="{i18n>field_signedOn}" /><Text text="{ path: 'lease>/signedOn', formatter: '.formatter.date' }" /></VBox>
+				</FlexBox>
+			</VBox>
+		</uxap:headerContent>
+		<uxap:sections>
+			<uxap:ObjectPageSection id="comparison" titleUppercase="false" title="{i18n>sectionComparison}" visible="{= !${view>/editing} }">
+				<uxap:subSections><uxap:ObjectPageSubSection>
+					<Table id="comparisonTable" items="{view>/comparison}" noDataText="{i18n>noDifferences}" popinLayout="Block" contextualWidth="Auto">
+						<columns>
+							<Column width="12rem"><Text text="{i18n>colTerm}" /></Column>
+							<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colBefore}" /></Column>
+							<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colAfter}" /></Column>
+						</columns>
+						<ColumnListItem vAlign="Top">
+							<Text text="{view>name}" />
+							<Text text="{view>from}" renderWhitespace="true" />
+							<Text text="{view>to}" renderWhitespace="true" />
+						</ColumnListItem>
+					</Table>
+				</uxap:ObjectPageSubSection></uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<uxap:ObjectPageSection id="terms" titleUppercase="false" title="{i18n>sectionTerms}">
+				<uxap:subSections><uxap:ObjectPageSubSection>
+					<f:Form editable="{view>/editing}">
+						<f:layout><f:ColumnLayout columnsM="2" columnsL="2" columnsXL="2" /></f:layout>
+						<f:formContainers>
+							<f:FormContainer title="{i18n>groupChange}">
+								<f:formElements>
+									<f:FormElement>
+										<f:label><Label text="{i18n>field_reason}" required="{view>/editing}" /></f:label>
+										<f:fields>
+											<TextArea
+												id="reason" width="100%" value="{lease>/reason}" rows="3" maxLength="1000" editable="{view>/editing}" change=".clearError"
+												valueState="{= ${view>/errors/reason} ? 'Error' : 'None' }" valueStateText="{view>/errors/reason}" />
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement>
+										<f:label><Label text="{i18n>field_notes}" /></f:label>
+										<f:fields>
+											<TextArea
+												id="notes" width="100%" value="{lease>/notes}" rows="3" maxLength="2000" editable="{view>/editing}"
+												valueState="{= ${view>/errors/notes} ? 'Error' : 'None' }" valueStateText="{view>/errors/notes}" />
+										</f:fields>
+									</f:FormElement>
+								</f:formElements>
+							</f:FormContainer>
+							<f:FormContainer title="{i18n>groupLease}">
+								<f:formElements>
+									<f:FormElement label="{i18n>field_effectiveFrom}"><f:fields><Text text="{ path: 'lease>/effectiveFrom', formatter: '.formatter.date' }" renderWhitespace="true" /></f:fields></f:FormElement>
+									<f:FormElement label="{i18n>field_startDate}"><f:fields><Text text="{ path: 'lease>/terms/startDate', formatter: '.formatter.date' }" renderWhitespace="true" /></f:fields></f:FormElement>
+									<f:FormElement>
+										<f:label><Label text="{i18n>field_endDate}" required="{= ${view>/editing} &amp;&amp; ${lease>/kind} === 'renewal' }" /></f:label>
+										<f:fields>
+											<DatePicker
+												id="endDate" width="100%" value="{lease>/terms/endDate}" valueFormat="yyyy-MM-dd" displayFormat="medium" editable="{= ${view>/editing} &amp;&amp; ${lease>/kind} === 'renewal' }"
+												change=".onDate" valueState="{= ${view>/errors/endDate} ? 'Error' : 'None' }" valueStateText="{view>/errors/endDate}" />
+										</f:fields>
+									</f:FormElement>
+									<f:FormElement>
+										<f:label><Label text="{i18n>field_paymentTermId}" /></f:label>
+										<f:fields>
+											<lease:LookupInput
+												id="paymentTermId" width="100%" value="{lease>/paymentTermText}" placeholder="{= ${view>/editing} ? ${i18n>lookupHint} : '–' }" editable="{view>/editing}"
+												valueHelpRequest=".onPaymentTermHelp"
+												valueState="{= ${view>/errors/paymentTermId} ? 'Error' : 'None' }" valueStateText="{view>/errors/paymentTermId}" />
+										</f:fields>
+									</f:FormElement>
+								</f:formElements>
+							</f:FormContainer>
+						</f:formContainers>
+					</f:Form>
+				</uxap:ObjectPageSubSection></uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<uxap:ObjectPageSection id="spaces" titleUppercase="false" showTitle="false" title="{i18n>sectionSpaces}">
+				<uxap:subSections><uxap:ObjectPageSubSection>
+					<core:Fragment fragmentName="lease.ui.view.Spaces" type="XML" />
+				</uxap:ObjectPageSubSection></uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<uxap:ObjectPageSection id="conditions" titleUppercase="false" showTitle="false" title="{i18n>sectionConditions}">
+				<uxap:subSections><uxap:ObjectPageSubSection>
+					<core:Fragment fragmentName="lease.ui.view.Conditions" type="XML" />
+				</uxap:ObjectPageSubSection></uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<uxap:ObjectPageSection id="schedule" titleUppercase="false" showTitle="false" title="{i18n>sectionSchedule}">
+				<uxap:subSections><uxap:ObjectPageSubSection>
+					<core:Fragment fragmentName="lease.ui.view.Schedule" type="XML" />
+				</uxap:ObjectPageSubSection></uxap:subSections>
+			</uxap:ObjectPageSection>
+
+			<uxap:ObjectPageSection id="approval" titleUppercase="false" title="{i18n>sectionApproval}" visible="{= ${view>/flow/isShown} === true &amp;&amp; !${view>/editing} }">
+				<uxap:subSections><uxap:ObjectPageSubSection>
+					<core:Fragment fragmentName="lease.ui.view.Approval" type="XML" />
+				</uxap:ObjectPageSubSection></uxap:subSections>
+			</uxap:ObjectPageSection>
+		</uxap:sections>
+		<uxap:footer>
+			<OverflowToolbar>
+				<ToolbarSpacer />
+				<Button id="saveButton" text="{i18n>save}" type="Emphasized" press=".onSave" />
+				<Button id="cancelButton" text="{i18n>cancel}" type="Transparent" press=".onCancel" />
+			</OverflowToolbar>
+		</uxap:footer>
+	</uxap:ObjectPageLayout>
+</mvc:View>

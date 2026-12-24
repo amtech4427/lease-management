@@ -1,0 +1,1 @@
+{"name":"@lease/theme","version":"0.1.0","private":true,"dependencies":{"@openui5/sap.ui.core":"1.154.0","@openui5/themelib_sap_horizon":"1.154.0"},"devDependencies":{"puppeteer-core":"^26.3.0"}}

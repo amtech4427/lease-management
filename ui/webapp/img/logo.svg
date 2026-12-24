@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Lease Management">
+	<rect width="48" height="48" rx="10" fill="#e0a030"/>
+	<path fill="#282d34" d="M11 38V16l13-7v29zM27 38V20l10 4v14z"/>
+	<path fill="#e0a030" d="M15 19h5v3h-5zM15 25h5v3h-5zM15 31h5v3h-5zM30 27h4v3h-4zM30 32h4v3h-4z"/>
+</svg>

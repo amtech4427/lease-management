@@ -1,0 +1,124 @@
+<mvc:View
+	controllerName="lease.ui.controller.Role"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page" busy="{list>/busy}" busyIndicatorDelay="300">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:breadcrumbs>
+					<Breadcrumbs currentLocationText="{list>/title}">
+						<Link text="{i18n>configuration}" press=".toConfiguration" />
+						<Link text="{i18n>res_roles}" press=".toList" />
+					</Breadcrumbs>
+				</f:breadcrumbs>
+				<f:heading><Title id="title" text="{list>/title}" level="H1" wrapping="true" /></f:heading>
+				<f:actions>
+					<Button id="saveButton" text="{i18n>save}" type="Emphasized" press=".onSave" visible="{list>/canEdit}" />
+					<Button id="checkButton" text="{i18n>checkRole}" icon="sap-icon://validate" press=".onCheck" visible="{list>/canEdit}" />
+					<Button id="copyButton" text="{i18n>copyRole}" icon="sap-icon://copy" press=".onCopy" visible="{= !${list>/isNew} }" />
+					<Button id="deleteButton" text="{i18n>delete}" press=".onDelete" visible="{= !${list>/isNew} &amp;&amp; ${list>/canDelete} }" />
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+			<VBox>
+				<MessageStrip id="fixedHint" text="{i18n>fixedRole}" showIcon="true" visible="{list>/isFixed}" class="sapUiSmallMarginBottom" />
+				<VBox id="findings" visible="{= ${list>/findings}.length > 0 }" items="{ path: 'list>/findings', templateShareable: false }" class="sapUiSmallMarginBottom">
+					<MessageStrip type="{list>type}" text="{list>text}" showIcon="true" class="sapUiTinyMarginBottom" />
+				</VBox>
+				<MessageStrip id="noFindings" type="Success" showIcon="true" text="{i18n>roleIsConsistent}" visible="{= ${list>/isChecked} &amp;&amp; ${list>/findings}.length === 0 }" class="sapUiSmallMarginBottom" />
+
+				<form:Form editable="true">
+					<form:layout><form:ColumnLayout columnsM="2" columnsL="3" columnsXL="3" /></form:layout>
+					<form:FormContainer>
+						<form:FormElement>
+							<form:label><Label text="{i18n>field_code}" required="true" /></form:label>
+							<Input id="code" value="{list>/code}" editable="{list>/isNew}" maxLength="40" valueState="{= ${list>/errors/code} ? 'Error' : 'None' }" valueStateText="{list>/errors/code}" />
+						</form:FormElement>
+					</form:FormContainer>
+					<form:FormContainer>
+						<form:FormElement>
+							<form:label><Label text="{i18n>field_name}" required="true" /></form:label>
+							<Input id="name" value="{list>/name}" editable="{list>/canEdit}" maxLength="80" valueState="{= ${list>/errors/name} ? 'Error' : 'None' }" valueStateText="{list>/errors/name}" />
+						</form:FormElement>
+					</form:FormContainer>
+					<form:FormContainer>
+						<form:FormElement>
+							<form:label><Label text="{i18n>field_description}" /></form:label>
+							<Input id="description" value="{list>/description}" editable="{list>/canEdit}" maxLength="500" />
+						</form:FormElement>
+					</form:FormContainer>
+				</form:Form>
+
+				<Title text="{i18n>activities}" level="H2" class="sapUiMediumMarginTop" />
+				<Text text="{i18n>activitiesText}" class="sapUiTinyMarginBottom" />
+				<Table id="activities" items="{ path: 'list>/activities', templateShareable: false }">
+					<columns>
+						<Column><Text text="{i18n>activityArea}" /></Column>
+						<Column width="6rem" hAlign="Center"><Text text="{i18n>activity_read}" /></Column>
+						<Column width="6rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>activity_create}" /></Column>
+						<Column width="6rem" hAlign="Center"><Text text="{i18n>activity_write}" /></Column>
+						<Column width="6rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>activity_delete}" /></Column>
+						<Column width="8rem" hAlign="Center" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>activity_edit}" wrapping="true" /></Column>
+					</columns>
+					<items>
+						<ColumnListItem vAlign="Middle">
+							<cells>
+								<ObjectIdentifier title="{list>text}" text="{list>about}" />
+								<CheckBox selected="{list>read}" visible="{= !!${list>names/read} }" editable="{list>/canEdit}" select=".onActivity" app:kind="read" tooltip="{list>text}: {i18n>activity_read}" />
+								<CheckBox selected="{list>create}" visible="{= !!${list>names/create} }" editable="{list>/canEdit}" select=".onActivity" app:kind="create" tooltip="{list>text}: {i18n>activity_create}" />
+								<CheckBox selected="{list>write}" visible="{= !!${list>names/write} }" editable="{list>/canEdit}" select=".onActivity" app:kind="write" tooltip="{list>text}: {i18n>activity_write}" />
+								<CheckBox selected="{list>remove}" visible="{= !!${list>names/remove} }" editable="{list>/canEdit}" select=".onActivity" app:kind="delete" tooltip="{list>text}: {i18n>activity_delete}" />
+								<CheckBox selected="{list>edit}" visible="{= !!${list>names/edit} }" editable="{list>/canEdit}" select=".onActivity" app:kind="edit" tooltip="{list>text}: {i18n>activity_edit}" />
+							</cells>
+						</ColumnListItem>
+					</items>
+				</Table>
+
+				<Title text="{i18n>authorizationObjects}" level="H2" class="sapUiMediumMarginTop" />
+				<Text text="{i18n>authorizationObjectsText}" class="sapUiTinyMarginBottom" />
+				<VBox id="objects" items="{ path: 'list>/objects', templateShareable: false }">
+					<VBox class="sapUiSmallMarginBottom">
+						<Label text="{list>text}" labelFor="values" required="true" />
+						<MultiInput
+							id="values" width="100%" editable="{list>/canEdit}" placeholder="{i18n>valuesPlaceholder}" showValueHelp="false" showSuggestion="true" startSuggestion="0" filterSuggests="false" autocomplete="false"
+							suggest=".onSuggest" tokenUpdate=".onTokens" change=".onTyped"
+							tokens="{ path: 'list>tokens', templateShareable: false }" suggestionItems="{ path: 'list>/choices', templateShareable: false }">
+							<tokens><Token key="{list>key}" text="{list>text}" /></tokens>
+							<suggestionItems><core:Item key="{list>key}" text="{list>text}" /></suggestionItems>
+						</MultiInput>
+					</VBox>
+				</VBox>
+
+				<VBox visible="{= !${list>/isNew} }">
+					<Title text="{i18n>roleHolders}" level="H2" class="sapUiMediumMarginTop" />
+					<List id="holders" noDataText="{i18n>noHolders}" growing="true" growingThreshold="20" items="{ path: 'list>/holders', templateShareable: false }">
+						<StandardListItem title="{list>name}" info="{list>place}" />
+					</List>
+					<Title text="{i18n>historyTitle}" level="H2" class="sapUiMediumMarginTop" />
+					<Table id="history" items="{ path: 'list>/changes', templateShareable: false }" noDataText="{i18n>noHistory}" growing="true" growingThreshold="20" contextualWidth="Auto">
+						<columns>
+							<Column width="14rem"><Text text="{i18n>colWhen}" /></Column>
+							<Column width="12rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colWho}" /></Column>
+							<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colChanges}" /></Column>
+						</columns>
+						<items>
+							<ColumnListItem vAlign="Top">
+								<cells>
+									<Text text="{ path: 'list>changedAt', formatter: '.formatter.dateTime' }" />
+									<Text text="{list>changedBy}" />
+									<Text renderWhitespace="true" text="{list>actionText}&#10;{list>changesText}" />
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</VBox>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

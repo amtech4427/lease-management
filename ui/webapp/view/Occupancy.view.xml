@@ -1,0 +1,58 @@
+<mvc:View
+	controllerName="lease.ui.controller.Occupancy"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:base="lease.ui.base"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading><Title text="{i18n>occupancy}" level="H1" /></f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<FlexBox wrap="Wrap" alignItems="End" columnGap="2rem" rowGap="1rem">
+					<base:CompanySelection id="companies" page="occupancy" change=".onChangeCompanies" />
+					<core:Fragment fragmentName="lease.ui.view.Day" type="XML" />
+					<core:Fragment fragmentName="lease.ui.view.Legend" type="XML" />
+				</FlexBox>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<Table
+				id="table" items="{list>/buildings}" noDataText="{i18n>nothingYet}" popinLayout="GridSmall" fixedLayout="false" contextualWidth="Auto"
+				ariaLabelledBy="tableTitle" busy="{list>/busy}" busyIndicatorDelay="300">
+				<headerToolbar>
+					<OverflowToolbar>
+						<Title id="tableTitle" text="{list>/title}" level="H2" />
+						<ToolbarSpacer />
+						<OverflowToolbarButton icon="sap-icon://download" text="{i18n>download}" tooltip="{i18n>download}" press=".onDownload" />
+					</OverflowToolbar>
+				</headerToolbar>
+				<columns>
+					<Column><Text text="{i18n>field_buildingId}" /></Column>
+					<Column minScreenWidth="Desktop" demandPopin="true" width="16%"><Text text="{i18n>occupancy}" /></Column>
+					<Column hAlign="End"><Text text="{i18n>enum_spaceStatus_leased}" /></Column>
+					<Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_spaceCount}" /></Column>
+					<Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_totalArea}" /></Column>
+					<Column hAlign="End" minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>enum_spaceStatus_reserved}" /></Column>
+					<Column hAlign="End" minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>enum_spaceStatus_unavailable}" /></Column>
+					<Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>enum_spaceStatus_vacant}" /></Column>
+				</columns>
+				<ColumnListItem type="Navigation" vAlign="Middle" press=".onOpen">
+					<ObjectIdentifier title="{list>name}" text="{list>code}" />
+					<base:OccupancyBar percent="{list>percent}" description="{ parts: [{ value: 'leased' }, 'list>percent', 'list>area'], formatter: '.shareText' }" />
+					<ObjectNumber number="{ path: 'list>percent/leased', formatter: '.percentText' }" />
+					<Text text="{list>spaces}" />
+					<Text text="{ path: 'list>totalArea', formatter: '.areaText' }" />
+					<Text text="{ path: 'list>area/reserved', formatter: '.areaText' }" />
+					<Text text="{ path: 'list>area/unavailable', formatter: '.areaText' }" />
+					<Text text="{ path: 'list>area/vacant', formatter: '.areaText' }" />
+				</ColumnListItem>
+			</Table>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

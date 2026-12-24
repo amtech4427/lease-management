@@ -1,0 +1,12 @@
+# To try an installation on one computer: plain http on 127.0.0.1, without the HTTPS proxy. Not for real use. In .env:
+#   COMPOSE_FILE=compose.yml;compose.override.yml;compose.local.yml   (Private Cloud has no compose.override.yml)
+#   COMPOSE_PATH_SEPARATOR=;
+#   LOCAL_PORT=3001
+services:
+  proxy:
+    profiles: [production-only]
+  app:
+    ports: ["127.0.0.1:${LOCAL_PORT:?Set LOCAL_PORT in .env}:8080"]
+    environment:
+      COOKIE_SECURE: "false"
+      TRUSTED_PROXIES: "0"

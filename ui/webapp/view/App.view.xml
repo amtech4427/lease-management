@@ -1,0 +1,54 @@
+<mvc:View
+	controllerName="lease.ui.controller.App"
+	displayBlock="true"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:tnt="sap.tnt">
+	<App id="root" busyIndicatorDelay="0">
+		<pages>
+			<Page id="loading" showHeader="false" />
+			<mvc:XMLView id="login" viewName="lease.ui.view.Login" height="100%" />
+			<mvc:XMLView id="system" viewName="lease.ui.view.System" height="100%" />
+			<tnt:ToolPage id="shell">
+				<tnt:header>
+					<tnt:ToolHeader>
+						<Button id="menuButton" icon="sap-icon://menu2" type="Transparent" tooltip="{i18n>toggleMenu}" press=".onToggleMenu">
+							<layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+						</Button>
+						<Image src="branding/logo" height="2rem" decorative="false" alt="{i18n>homeAlt}" press=".onHome">
+							<layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+						</Image>
+						<Title text="{session>/brand/name}" level="H2" titleStyle="H6" wrapping="false" visible="{= ${session>/client/canChange} !== true }">
+							<layoutData><OverflowToolbarLayoutData priority="Low" shrinkable="true" /></layoutData>
+						</Title>
+						<Button id="clientButton" text="{session>/client/name}" icon="sap-icon://slim-arrow-down" iconFirst="false" type="Transparent" tooltip="{i18n>changeClient}" ariaHasPopup="Dialog" press=".onClient" visible="{= ${session>/client/canChange} === true }">
+							<layoutData><OverflowToolbarLayoutData priority="NeverOverflow" shrinkable="true" /></layoutData>
+						</Button>
+						<ToolbarSpacer />
+						<Button id="bellButton" icon="sap-icon://bell" type="Transparent" tooltip="{ parts: [{ value: 'bell' }, 'work>/unread'], formatter: '.countedText' }" ariaHasPopup="Dialog" press=".onBell">
+							<customData><BadgeCustomData key="badge" value="{= ${work>/unread} > 99 ? '99+' : ${work>/unread} }" visible="{= ${work>/unread} > 0 }" /></customData>
+							<layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+						</Button>
+						<Button id="configurationButton" icon="sap-icon://action-settings" type="Transparent" tooltip="{i18n>configuration}" press=".onConfiguration" visible="false">
+							<layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+						</Button>
+						<Avatar
+							id="avatar" displaySize="XS" press=".onAvatar" tooltip="{session>/user/displayName}"
+							initials="{ path: 'session>/user/displayName', formatter: '.formatter.initials' }">
+							<layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+						</Avatar>
+					</tnt:ToolHeader>
+				</tnt:header>
+				<tnt:sideContent>
+					<tnt:SideNavigation id="navigation" itemSelect=".onNavigate" ariaLabel="{i18n>appTitle}">
+						<tnt:NavigationList id="navigationList" />
+					</tnt:SideNavigation>
+				</tnt:sideContent>
+				<tnt:mainContents>
+					<NavContainer id="content" autoFocus="false" />
+				</tnt:mainContents>
+			</tnt:ToolPage>
+		</pages>
+	</App>
+</mvc:View>

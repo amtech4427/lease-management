@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+.git
+.env
+.env.*
+backups
+.data
+branding
+.release
+docs
+*.md
+ui/webapp/test
+ui/test
+docker/certs

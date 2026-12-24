@@ -1,0 +1,75 @@
+<mvc:View
+	controllerName="lease.ui.controller.Journal"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page" busy="{list>/busy}" busyIndicatorDelay="300">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:breadcrumbs>
+					<Breadcrumbs currentLocationText="{= ${list>/isNew} ? ${i18n>one_journals} : ${list>/code} }"><Link text="{i18n>res_journals}" press=".toList" /></Breadcrumbs>
+				</f:breadcrumbs>
+				<f:heading><Title id="title" text="{list>/partnerName}" level="H1" /></f:heading>
+				<f:actions>
+					<Button id="statementButton" text="{i18n>printStatement}" icon="sap-icon://print" press=".onPrint" visible="{= ${list>/canPrint} === true }" />
+					<Button id="reverseButton" text="{i18n>reverse}" press=".onReverse" visible="{= ${list>/canReverse} === true }" />
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<VBox>
+					<MessageStrip id="reversedNote" text="{ path: 'list>/reversedBy/code', formatter: '.reversedByText' }" type="Warning" showIcon="true" class="sapUiSmallMarginBottom" visible="{= !!${list>/reversedBy} }">
+						<link><Link text="{i18n>openSetup}" press=".onOpenReversal" /></link>
+					</MessageStrip>
+					<MessageStrip id="reversesNote" text="{ parts: ['list>/reverses/code', 'list>/reason'], formatter: '.reversesText' }" showIcon="true" class="sapUiSmallMarginBottom" visible="{= !!${list>/reverses} }">
+						<link><Link text="{i18n>openSetup}" press=".onOpenOriginal" /></link>
+					</MessageStrip>
+					<FlexBox id="facts" wrap="Wrap" columnGap="3rem" rowGap="1rem">
+						<VBox><Label text="{i18n>field_totalAmount}" /><ObjectNumber class="sapMObjectNumberLarge" number="{ parts: ['list>/totalAmount', 'list>/decimals'], formatter: '.formatter.money' }" unit="{list>/currencyCode}" /></VBox>
+						<VBox visible="{= ${session>/hasErp} === true }">
+							<Label text="{i18n>field_erpStatus}" />
+							<ObjectStatus text="{ path: 'list>/erpStatus', formatter: '.erpStatusText' }" state="{ path: 'list>/erpStatus', formatter: '.formatter.erpState' }" icon="{ path: 'list>/erpStatus', formatter: '.formatter.erpIcon' }" />
+							<Text text="{ parts: ['list>/erpDocumentNo', 'list>/erpMessage'], formatter: '.answerText' }" />
+						</VBox>
+						<VBox><Label text="{i18n>field_partnerId}" /><Link id="partnerLink" text="{list>/partnerName}" wrapping="true" press=".openRecordOf('partners', ${list>/partnerId})" visible="{= ${session>/pages/partners} === true }" /><Text text="{list>/partnerName}" visible="{= ${session>/pages/partners} !== true }" /></VBox>
+						<VBox><Label text="{i18n>field_companyCodeId}" /><Text text="{list>/companyCodeIdText}" /></VBox>
+						<VBox><Label text="{i18n>field_documentDate}" /><Text wrapping="false" text="{ path: 'list>/documentDate', formatter: '.formatter.date' }" /></VBox>
+						<VBox><Label text="{i18n>field_postingDate}" /><Text wrapping="false" text="{ path: 'list>/postingDate', formatter: '.formatter.date' }" /></VBox>
+						<VBox><Label text="{i18n>field_contractCode}" /><Link id="contractLink" text="{list>/contractCode}" press=".onOpenContract" enabled="{= ${session>/pages/contracts} === true }" /></VBox>
+						<VBox visible="{= !!${list>/runCode} }"><Label text="{i18n>one_posting-runs}" /><Link text="{list>/runCode}" press=".onOpenRun" /></VBox>
+						<VBox visible="{= !!${list>/export} }"><Label text="{i18n>one_exports}" /><Link text="{list>/export/code}" press=".onOpenExport" /></VBox>
+					</FlexBox>
+				</VBox>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<VBox>
+				<Table id="linesTable" items="{list>/lines}" fixedLayout="false" contextualWidth="Auto" popinLayout="GridSmall" class="sapUiMediumMarginBottom">
+					<headerToolbar><OverflowToolbar><Title text="{ parts: [{ value: 'sectionLines' }, 'list>/lines'], formatter: '.count' }" level="H2" /></OverflowToolbar></headerToolbar>
+					<columns>
+						<Column><Text text="{i18n>colAccount}" /></Column>
+						<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colText}" /></Column>
+						<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>colDue}" /></Column>
+						<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>colTaxCode}" /></Column>
+						<Column minScreenWidth="Desktop" demandPopin="true"><Text text="{i18n>colCenters}" /></Column>
+						<Column hAlign="End"><Text text="{i18n>colDebit}" /></Column>
+						<Column hAlign="End"><Text text="{i18n>colCredit}" /></Column>
+					</columns>
+					<ColumnListItem>
+						<Text text="{list>account}" />
+						<Text text="{ parts: ['list>text', 'list>withholding', 'list>/decimals'], formatter: '.lineText' }" renderWhitespace="true" />
+						<Text wrapping="false" text="{ path: 'list>dueDate', formatter: '.formatter.date' }" />
+						<Text text="{ path: 'list>taxCode', formatter: '.formatter.orDash' }" />
+						<Text text="{ parts: ['list>costCenter', 'list>profitCenter'], formatter: '.centersText' }" />
+						<Text wrapping="false" text="{ parts: ['list>debit', 'list>/decimals'], formatter: '.sideText' }" />
+						<Text wrapping="false" text="{ parts: ['list>credit', 'list>/decimals'], formatter: '.sideText' }" />
+					</ColumnListItem>
+				</Table>
+				<core:Fragment fragmentName="lease.ui.view.FinanceHistory" type="XML" />
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,120 @@
+<mvc:View
+	controllerName="lease.ui.controller.Template"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:form="sap.ui.layout.form"
+	xmlns:grid="sap.ui.layout.cssgrid"
+	xmlns:lease="lease.ui.base"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page" busy="{list>/busy}" busyIndicatorDelay="300">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:breadcrumbs>
+					<Breadcrumbs currentLocationText="{list>/title}">
+						<Link text="{i18n>configuration}" press=".onConfiguration" />
+						<Link text="{i18n>res_document-templates}" press=".toList" />
+					</Breadcrumbs>
+				</f:breadcrumbs>
+				<f:heading><Title id="title" text="{list>/title}" level="H1" wrapping="true" /></f:heading>
+				<f:actions>
+					<Button id="saveButton" text="{i18n>save}" type="Emphasized" press=".onSave" visible="{list>/canEdit}" />
+					<Button id="copyButton" text="{i18n>copyRole}" icon="sap-icon://copy" press=".onCopy" visible="{= ${list>/canEdit} &amp;&amp; !${list>/isNew} }" />
+					<Button id="blockButton" text="{= ${list>/isBlocked} ? ${i18n>unblockAction} : ${i18n>blockAction} }" press=".onBlock" visible="{= ${list>/canEdit} &amp;&amp; !${list>/isNew} }" />
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+			<VBox>
+				<MessageStrip id="blockedHint" text="{i18n>templateBlocked}" type="Warning" showIcon="true" visible="{list>/isBlocked}" class="sapUiSmallMarginBottom" />
+				<form:Form editable="true">
+					<form:layout><form:ColumnLayout columnsM="2" columnsL="3" columnsXL="3" /></form:layout>
+					<form:FormContainer>
+						<form:FormElement>
+							<form:label><Label text="{i18n>field_code}" required="true" /></form:label>
+							<Input id="code" value="{list>/code}" editable="{list>/canEdit}" maxLength="20" valueState="{= ${list>/errors/code} ? 'Error' : 'None' }" valueStateText="{list>/errors/code}" />
+						</form:FormElement>
+					</form:FormContainer>
+					<form:FormContainer>
+						<form:FormElement>
+							<form:label><Label text="{i18n>field_name}" required="true" /></form:label>
+							<Input id="name" value="{list>/name}" editable="{list>/canEdit}" maxLength="120" valueState="{= ${list>/errors/name} ? 'Error' : 'None' }" valueStateText="{list>/errors/name}" />
+						</form:FormElement>
+					</form:FormContainer>
+					<form:FormContainer>
+						<form:FormElement>
+							<form:label><Label text="{i18n>field_documentType}" required="true" /></form:label>
+							<Select
+								id="documentType" width="100%" selectedKey="{list>/documentType}" editable="{list>/isNew}" change=".onDocumentType" items="{ path: 'list>/types', templateShareable: false }"
+								valueState="{= ${list>/errors/documentType} ? 'Error' : 'None' }" valueStateText="{list>/errors/documentType}">
+								<core:Item key="{list>key}" text="{list>text}" />
+							</Select>
+						</form:FormElement>
+					</form:FormContainer>
+				</form:Form>
+
+				<grid:CSSGrid class="leaseTemplate sapUiSmallMarginTop">
+					<VBox class="leaseTemplateText">
+						<OverflowToolbar design="Transparent">
+							<Title text="{i18n>templateText}" level="H2" />
+							<ToolbarSpacer />
+							<Button id="insertButton" text="{i18n>templateInsert}" icon="sap-icon://add" type="Transparent" press=".onSuggest" tooltip="{i18n>templateInsertHint}" visible="{list>/canEdit}" />
+							<Button id="titleButton" text="{i18n>templateTitle}" type="Transparent" press=".onTitleLine" tooltip="{i18n>templateTitleHint}" visible="{list>/canEdit}" />
+							<Button id="headingButton" text="{i18n>templateHeading}" type="Transparent" press=".onHeadingLine" tooltip="{i18n>templateHeadingHint}" visible="{list>/canEdit}" />
+						</OverflowToolbar>
+						<lease:TemplateEditor id="editor" value="{list>/body}" editable="{list>/canEdit}" hasError="{= !!${list>/errors/body} }" label="{i18n>templateText}" placeholder="{i18n>templatePlaceholder}" change=".onBody" />
+						<MessageStrip id="bodyError" text="{list>/errors/body}" type="Error" showIcon="true" class="sapUiTinyMarginTop" visible="{= !!${list>/errors/body} }" />
+						<VBox id="problems" items="{ path: 'list>/problems', templateShareable: false }">
+							<MessageStrip text="{list>text}" type="Warning" showIcon="true" class="sapUiTinyMarginTop">
+								<link><Link text="{list>action}" visible="{= !!${list>suggestion} &amp;&amp; ${list>/canEdit} }" press=".onUseSuggestion" /></link>
+							</MessageStrip>
+						</VBox>
+						<Text text="{i18n>templateRules}" class="sapUiTinyMarginTop" />
+					</VBox>
+					<VBox class="leaseTemplateSide">
+						<OverflowToolbar design="Transparent">
+							<SegmentedButton id="side" selectedKey="{list>/side}">
+								<items>
+									<SegmentedButtonItem key="preview" text="{i18n>preview}" />
+									<SegmentedButtonItem key="fields" text="{i18n>fields}" />
+								</items>
+							</SegmentedButton>
+							<ToolbarSpacer />
+							<Text text="{i18n>templateExample}" visible="{= ${list>/side} === 'preview' }" />
+						</OverflowToolbar>
+						<HBox id="preview" class="leasePreviewBox" visible="{= ${list>/side} === 'preview' }" />
+						<VBox visible="{= ${list>/side} === 'fields' }">
+							<SearchField id="search" placeholder="{i18n>searchFields}" liveChange=".onSearch" showSearchButton="false" />
+							<ScrollContainer vertical="true" horizontal="false" class="leasePaletteList">
+								<List id="fields" noDataText="{i18n>nothingFound}" items="{ path: 'list>/fields', templateShareable: false, sorter: { path: '', group: '.groupOf' } }">
+									<StandardListItem type="{= ${list>/canEdit} ? 'Active' : 'Inactive' }" press=".onField" title="{list>label}" description="{list>code}" />
+								</List>
+							</ScrollContainer>
+						</VBox>
+					</VBox>
+				</grid:CSSGrid>
+
+				<VBox visible="{= !${list>/isNew} }">
+					<Title text="{i18n>historyTitle}" level="H2" class="sapUiMediumMarginTop" />
+					<Table id="history" items="{ path: 'list>/changes', templateShareable: false }" noDataText="{i18n>noHistory}" growing="true" growingThreshold="5" contextualWidth="Auto">
+						<columns>
+							<Column width="14rem"><Text text="{i18n>colWhen}" /></Column>
+							<Column width="12rem" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colWho}" /></Column>
+							<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colChanges}" /></Column>
+						</columns>
+						<items>
+							<ColumnListItem vAlign="Top">
+								<cells>
+									<Text text="{ path: 'list>changedAt', formatter: '.formatter.dateTime' }" />
+									<Text text="{list>changedBy}" />
+									<Text renderWhitespace="true" maxLines="6" text="{list>actionText}&#10;{list>changesText}" />
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+				</VBox>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

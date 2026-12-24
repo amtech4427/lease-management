@@ -1,0 +1,39 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:base="lease.ui.base" xmlns:core="sap.ui.core">
+	<HBox class="leaseFlowEditor" renderType="Bare">
+		<VBox class="leaseFlowDrawing">
+			<base:WorkflowCanvas
+				id="canvas" steps="{flow>/items}" palette="{flow>/palette}" paletteText="{i18n>flowPalette}" selected="{path: 'flow>/selected', mode: 'OneWay'}" editable="{flow>/canEdit}" pressable="true"
+				label="{i18n>sectionApproval}" startText="{i18n>flowStart}" endText="{i18n>flowEnd}" besideText="{i18n>flowBeside}" select=".onSelect" add=".onAdd" place=".onPlace" />
+			<Text id="noSteps" text="{i18n>flowEmpty}" visible="{= ${flow>/items}.length === 0 }" class="sapUiSmallMarginTop" />
+		</VBox>
+		<VBox class="leaseFlowSettings">
+			<Text text="{i18n>flowChoose}" visible="{= !${flow>/step} }" />
+			<VBox id="settings" visible="{= !!${flow>/step} }">
+				<Title text="{flow>/step/name}" level="H3" wrapping="true" />
+				<MessageStrip text="{i18n>flowMandatoryHint}" showIcon="true" visible="{= ${flow>/canEdit} &amp;&amp; ${flow>/isFixed} }" class="sapUiTinyMarginTop" />
+				<Label text="{i18n>flowStepName}" labelFor="stepName" required="true" class="sapUiSmallMarginTop" />
+				<Input id="stepName" value="{flow>/step/name}" maxLength="80" editable="{flow>/mayChange}" change=".onChange" valueState="{= ${flow>/step/errors/name} ? 'Error' : 'None' }" valueStateText="{flow>/step/errors/name}" />
+				<Label text="{i18n>field_decider}" labelFor="by" class="sapUiSmallMarginTop" />
+				<SegmentedButton id="by" selectedKey="{flow>/step/by}" enabled="{flow>/mayChange}" selectionChange=".onBy" width="100%">
+					<items><SegmentedButtonItem key="role" text="{i18n>flowRole}" /><SegmentedButtonItem key="person" text="{i18n>flowPerson}" /></items>
+				</SegmentedButton>
+				<ComboBox
+					id="decider" width="100%" selectedKey="{flow>/step/deciderKey}" items="{ path: 'flow>/deciders', templateShareable: false }" editable="{flow>/mayChange}" change=".onDecider" ariaLabelledBy="by" class="sapUiTinyMarginTop"
+					valueState="{= ${flow>/step/errors/roleId} ? 'Error' : 'None' }" valueStateText="{flow>/step/errors/roleId}">
+					<core:Item key="{flow>key}" text="{flow>text}" />
+				</ComboBox>
+				<Label text="{i18n>field_minimumAmount}" labelFor="minimumAmount" class="sapUiSmallMarginTop" />
+				<Input
+					id="minimumAmount" value="{flow>/step/minimumAmount}" description="{flow>/currencyCode}" textAlign="End" placeholder="{i18n>flowAlways}" editable="{flow>/mayChange}" change=".onChange"
+					valueState="{= ${flow>/step/errors/minimumAmount} ? 'Error' : 'None' }" valueStateText="{flow>/step/errors/minimumAmount}" />
+				<CheckBox id="mandatory" text="{i18n>flowMandatory}" selected="{flow>/step/isMandatory}" visible="{= !${flow>/isPlan} }" editable="{flow>/mayChange}" select=".onChange" class="sapUiTinyMarginTop" />
+				<FlexBox wrap="Wrap" columnGap="0.5rem" rowGap="0.25rem" visible="{flow>/mayChange}" class="sapUiSmallMarginTop">
+					<Button id="earlier" text="{i18n>flowEarlier}" press=".onMove" enabled="{flow>/moves/earlier}" />
+					<Button id="later" text="{i18n>flowLater}" press=".onMove" enabled="{flow>/moves/later}" />
+					<Button id="beside" text="{i18n>flowBesidePrevious}" press=".onMove" enabled="{flow>/moves/beside}" />
+					<Button id="remove" text="{i18n>remove}" type="Transparent" press=".onRemove" />
+				</FlexBox>
+			</VBox>
+		</VBox>
+	</HBox>
+</core:FragmentDefinition>

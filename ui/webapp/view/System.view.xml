@@ -1,0 +1,120 @@
+<mvc:View
+	controllerName="lease.ui.controller.System"
+	displayBlock="true"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:tnt="sap.tnt">
+	<tnt:ToolPage busy="{system>/busy}" busyIndicatorDelay="400">
+		<tnt:header>
+			<tnt:ToolHeader>
+				<Title text="{session>/brand/name}" level="H2" titleStyle="H6" wrapping="false" />
+				<ToolbarSpacer />
+				<Avatar id="systemAvatar" displaySize="XS" press=".onAvatar" tooltip="{system>/displayName}" initials="{ path: 'system>/displayName', formatter: '.formatter.initials' }">
+					<layoutData><OverflowToolbarLayoutData priority="NeverOverflow" /></layoutData>
+				</Avatar>
+			</tnt:ToolHeader>
+		</tnt:header>
+		<tnt:mainContents>
+			<f:DynamicPage id="systemPage" preserveHeaderStateOnScroll="true">
+				<f:title>
+					<f:DynamicPageTitle>
+						<f:heading><Title text="{i18n>systemTitle}" level="H1" /></f:heading>
+						<f:expandedContent><Text text="{system>/displayName}, {system>/team}" /></f:expandedContent>
+						<f:snappedContent><Text text="{system>/displayName}, {system>/team}" /></f:snappedContent>
+					</f:DynamicPageTitle>
+				</f:title>
+				<f:content>
+					<IconTabBar id="systemTabs" expandable="false" stretchContentHeight="false">
+						<items>
+							<IconTabFilter key="clients" text="{i18n>systemClients}">
+								<VBox items="{ path: 'system>/requests', templateShareable: false }">
+									<MessageStrip
+										class="sapUiSmallMarginBottom" showIcon="true" type="{ path: 'system>state', formatter: '.requestType' }"
+										text="{ parts: ['system>kind', 'system>state', 'system>code', 'system>name', 'system>message'], formatter: '.requestText' }" />
+								</VBox>
+								<Table id="clients" growing="true" growingThreshold="50" noDataText="{i18n>noClients}" items="{ path: 'system>/clients', templateShareable: false }">
+									<headerToolbar>
+										<OverflowToolbar>
+											<Title text="{i18n>systemClients}" level="H2" />
+											<ToolbarSpacer />
+											<SearchField width="16rem" placeholder="{i18n>searchClients}" liveChange=".onSearch" />
+											<Button id="addClient" text="{i18n>addClient}" type="Emphasized" press=".onAddClient" visible="{system>/isDeveloper}" />
+										</OverflowToolbar>
+									</headerToolbar>
+									<columns>
+										<Column><Text text="{i18n>field_name}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true" width="9rem"><Text text="{i18n>field_isBlocked}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true" width="12rem"><Text text="{i18n>supportAccess}" /></Column>
+										<Column minScreenWidth="Desktop" demandPopin="true" width="12rem"><Text text="{i18n>field_timeZone}" /></Column>
+										<Column width="16rem" hAlign="End"><core:InvisibleText text="{i18n>actions}" /></Column>
+									</columns>
+									<ColumnListItem vAlign="Middle">
+										<ObjectIdentifier title="{system>name}" text="{system>code}" />
+										<ObjectStatus text="{= ${system>isActive} ? ${i18n>statusActive} : ${i18n>statusBlocked} }" state="{= ${system>isActive} ? 'Success' : 'Error' }" icon="{= ${system>isActive} ? 'sap-icon://sys-enter-2' : 'sap-icon://locked' }" />
+										<HBox alignItems="Center">
+											<Switch state="{ path: 'system>supportAccess', mode: 'OneWay' }" change=".onAccess" visible="{system>/isDeveloper}" customTextOn=" " customTextOff=" " tooltip="{i18n>supportAccess}" />
+											<Text class="sapUiTinyMarginBegin" text="{= ${system>supportAccess} ? ${i18n>accessIsOn} : ${i18n>accessIsOff} }" />
+										</HBox>
+										<Text text="{system>timeZone}" />
+										<HBox justifyContent="End">
+											<Button text="{i18n>openClient}" press=".onOpen" enabled="{system>canOpen}" />
+											<Button class="sapUiTinyMarginBegin" icon="sap-icon://edit" type="Transparent" tooltip="{i18n>edit}" press=".onEditClient" visible="{system>/isDeveloper}" />
+											<Button icon="{= ${system>isActive} ? 'sap-icon://locked' : 'sap-icon://unlocked' }" type="Transparent" tooltip="{= ${system>isActive} ? ${i18n>blockClient} : ${i18n>reopenClient} }" press=".onBlock" visible="{system>/isDeveloper}" />
+										</HBox>
+									</ColumnListItem>
+								</Table>
+							</IconTabFilter>
+							<IconTabFilter key="people" text="{i18n>systemPeople}" visible="{system>/isDeveloper}">
+								<Table id="people" items="{ path: 'system>/people', templateShareable: false }">
+									<headerToolbar>
+										<OverflowToolbar>
+											<Title text="{i18n>systemPeople}" level="H2" />
+											<ToolbarSpacer />
+											<Button id="addPerson" text="{i18n>addPerson}" type="Emphasized" press=".onAddPerson" />
+										</OverflowToolbar>
+									</headerToolbar>
+									<columns>
+										<Column><Text text="{i18n>field_name}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_team}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>systemClients}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true" width="9rem"><Text text="{i18n>field_isBlocked}" /></Column>
+										<Column width="7rem" hAlign="End"><core:InvisibleText text="{i18n>actions}" /></Column>
+									</columns>
+									<ColumnListItem vAlign="Middle">
+										<ObjectIdentifier title="{system>displayName}" text="{system>email}" />
+										<Text text="{= ${system>team} === 'development' ? ${i18n>team_development} : ${i18n>team_support} }" />
+										<Text text="{system>clientNames}" />
+										<ObjectStatus text="{= ${system>isActive} ? ${i18n>statusActive} : ${i18n>statusBlocked} }" state="{= ${system>isActive} ? 'Success' : 'Error' }" icon="{= ${system>isActive} ? 'sap-icon://sys-enter-2' : 'sap-icon://locked' }" />
+										<HBox justifyContent="End">
+											<Button icon="sap-icon://edit" type="Transparent" tooltip="{i18n>edit}" press=".onEditPerson" />
+											<Button icon="sap-icon://key" type="Transparent" tooltip="{i18n>givePassword}" press=".onGivePassword" enabled="{= !${system>isMe} }" />
+										</HBox>
+									</ColumnListItem>
+								</Table>
+							</IconTabFilter>
+							<IconTabFilter key="history" text="{i18n>systemHistory}" visible="{system>/isDeveloper}">
+								<Table id="systemLog" growing="true" growingThreshold="50" noDataText="{i18n>noSystemHistory}" items="{ path: 'system>/history', templateShareable: false }">
+									<columns>
+										<Column width="13rem"><Text text="{i18n>systemWhen}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>systemWho}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>systemWhat}" /></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>systemAbout}" /></Column>
+									</columns>
+									<ColumnListItem>
+										<Text text="{ path: 'system>createdAt', formatter: '.formatter.dateTime' }" />
+										<Text text="{= ${system>actor} || ${i18n>commandLine} }" />
+										<Text text="{ parts: ['system>action', 'system>details'], formatter: '.actionText' }" />
+										<Text text="{ parts: ['system>client', 'system>person'], formatter: '.aboutText' }" />
+									</ColumnListItem>
+								</Table>
+							</IconTabFilter>
+						</items>
+					</IconTabBar>
+				</f:content>
+			</f:DynamicPage>
+		</tnt:mainContents>
+	</tnt:ToolPage>
+</mvc:View>

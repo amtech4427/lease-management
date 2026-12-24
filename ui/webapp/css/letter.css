@@ -1,0 +1,36 @@
+/* Printed documents. Neutral colors, so they look the same on any printer and for any brand. */
+@font-face { font-family: "Inter"; font-weight: 400; src: url("../resources/sap/ui/core/themes/lease_theme/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; src: url("../resources/sap/ui/core/themes/lease_theme/fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@page { size: A4; margin: 18mm 16mm; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9e8e5; color: #1f262d; font: 0.875rem/1.5 "Inter", Arial, sans-serif; }
+.toolbar { position: sticky; top: 0; display: flex; gap: 1rem; align-items: center; padding: 0.75rem 1.5rem; background: #1f2d3a; color: #fff; }
+.toolbar button { font: inherit; font-weight: 700; padding: 0.5rem 1.25rem; border: 0; border-radius: 0.5rem; background: #fff; color: #1f2d3a; cursor: pointer; }
+.toolbar button:focus-visible { outline: 0.1875rem solid #e0a030; outline-offset: 0.125rem; }
+main { max-width: 210mm; margin: 1.5rem auto; padding: 16mm; background: #fff; box-shadow: 0 0.125rem 0.75rem rgb(0 0 0 / 15%); }
+header { display: flex; gap: 1rem; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid #b9bec4; }
+header img { max-width: 8rem; height: 3rem; object-fit: contain; }
+.notice { margin-bottom: 1rem; padding: 0.5rem 0.75rem; border: 1px solid #8a5a10; border-radius: 0.25rem; color: #74490a; font-weight: 700; }
+h1 { font-size: 1.375rem; margin: 1.5rem 0 0.5rem; }
+h2 { font-size: 1rem; margin: 1.5rem 0 0.5rem; break-after: avoid; }
+p { margin: 0 0 0.875rem; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; font-size: 0.75rem; }
+thead { display: table-header-group; }
+tfoot { display: table-row-group; font-weight: 700; }
+tr { break-inside: avoid; }
+th, td { padding: 0.375rem 0.5rem; text-align: left; vertical-align: top; border-bottom: 1px solid #d5d8db; }
+th { border-bottom-color: #6b747d; }
+.number { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.signatures { display: flex; gap: 3rem; margin-top: 2.5rem; break-inside: avoid; }
+.signatures > div { flex: 1; }
+p:has(+ .signatures) { break-after: avoid; }
+.line { height: 3.5rem; margin-bottom: 0.375rem; border-bottom: 1px solid #1f262d; }
+@media (max-width: 45rem) {
+	main { margin: 0; padding: 1.25rem; overflow-x: auto; }
+}
+@media print {
+	body { background: #fff; font-size: 10pt; }
+	.toolbar { display: none; }
+	main { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+	table { font-size: 8.5pt; }
+}

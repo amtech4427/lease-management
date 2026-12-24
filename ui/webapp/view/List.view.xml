@@ -1,0 +1,70 @@
+<mvc:View
+	controllerName="lease.ui.controller.List"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page" headerExpanded="true" toggleHeaderOnTitleClick="true">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:breadcrumbs>
+					<Breadcrumbs id="breadcrumbs" currentLocationText="{list>/heading}" visible="{= ${list>/isConfiguration} === true }"><Link text="{i18n>configuration}" press=".toConfiguration" /></Breadcrumbs>
+				</f:breadcrumbs>
+				<f:heading>
+					<VBox>
+						<Title text="{list>/heading}" level="H1" />
+						<VariantManagement
+							id="views"
+							level="H2"
+							popoverTitle="{i18n>savedViews}"
+							supportPublic="false"
+							supportApplyAutomatically="false"
+							supportContexts="false"
+							select=".onViewSelect"
+							save=".onViewSave"
+							manage=".onViewManage" />
+					</VBox>
+				</f:heading>
+				<f:snappedContent><Text text="{list>/filterSummary}" /></f:snappedContent>
+				<f:actions>
+					<Button id="createButton" text="{i18n>create}" type="Emphasized" press=".onCreate" visible="{list>/canCreate}" />
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<FlexBox id="filters" wrap="Wrap" alignItems="End" columnGap="1rem" rowGap="0.5rem" />
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<VBox>
+				<Table
+					id="table"
+					sticky="ColumnHeaders,HeaderToolbar"
+					busy="{list>/busy}"
+					busyIndicatorDelay="300"
+					noDataText="{i18n>nothingFound}"
+					popinLayout="GridSmall"
+					fixedLayout="false"
+					contextualWidth="Auto"
+					selectionChange=".onSelect"
+					ariaLabelledBy="tableTitle">
+					<headerToolbar>
+						<OverflowToolbar>
+							<Title id="tableTitle" text="{list>/title}" level="H2" />
+							<ToolbarSpacer />
+							<Button id="extendButton" text="{i18n>extendTo}" type="Transparent" press=".onExtend" visible="{= ${list>/canExtend} === true }" enabled="{= ${list>/selectedCount} > 0 }" />
+							<OverflowToolbarButton icon="sap-icon://sort" text="{i18n>sort}" tooltip="{i18n>sort}" press=".onSort" />
+							<OverflowToolbarButton
+								id="downloadButton" icon="sap-icon://download" text="{i18n>download}" tooltip="{i18n>download}" press=".onDownload" />
+							<OverflowToolbarButton
+								id="uploadButton" icon="sap-icon://upload" text="{i18n>upload}" tooltip="{i18n>upload}" press=".onUpload"
+								visible="{list>/canUpload}" />
+						</OverflowToolbar>
+					</headerToolbar>
+				</Table>
+				<Button id="more" text="{list>/moreText}" visible="{list>/hasMore}" type="Transparent" width="100%" press=".onMore" />
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

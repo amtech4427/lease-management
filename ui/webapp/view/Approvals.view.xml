@@ -1,0 +1,42 @@
+<mvc:View
+	controllerName="lease.ui.controller.Approvals"
+	height="100%"
+	xmlns="sap.m"
+	xmlns:f="sap.f"
+	xmlns:mvc="sap.ui.core.mvc">
+	<f:DynamicPage id="page">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading><Title text="{i18n>approvals}" level="H1" /></f:heading>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+			<Table
+				id="table" items="{list>/items}" noDataText="{i18n>noApprovals}" popinLayout="GridSmall" fixedLayout="false" contextualWidth="Auto" ariaLabelledBy="tableTitle"
+				busy="{list>/busy}" busyIndicatorDelay="300">
+				<headerToolbar>
+					<OverflowToolbar><Title id="tableTitle" text="{list>/title}" level="H2" /></OverflowToolbar>
+				</headerToolbar>
+				<columns>
+					<Column><Text text="{i18n>field_name}" /></Column>
+					<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_companyCode}" /></Column>
+					<Column hAlign="End"><Text text="{i18n>scheduleTotalRent}" /></Column>
+					<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colSubmitted}" /></Column>
+					<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>field_validUntil}" /></Column>
+					<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>colYourStep}" /></Column>
+				</columns>
+				<ColumnListItem type="Navigation" vAlign="Middle" press=".onOpen">
+					<ObjectIdentifier title="{list>name}" titleActive="{= ${session>/pages/partners} === true }" titlePress=".openRecordOf('partners', ${list>partnerId})" text="{ parts: ['list>code', 'list>revisionNo', 'list>changeKind'], formatter: '.approvalText' }" />
+					<Text text="{list>companyCode}" />
+					<ObjectNumber number="{ parts: ['list>amount', 'list>decimals'], formatter: '.formatter.money' }" unit="{list>currencyCode}" />
+					<ObjectIdentifier title="{ path: 'list>submittedAt', formatter: '.formatter.dateTime' }" text="{list>submittedBy}" titleActive="false" />
+					<Text text="{ path: 'list>validUntil', formatter: '.formatter.date' }" />
+					<VBox>
+						<Text text="{list>stepName}" />
+						<ObjectStatus text="{i18n>changedWorkflow}" icon="sap-icon://edit" state="Information" visible="{= ${list>hasOwnWorkflow} === true }" />
+					</VBox>
+				</ColumnListItem>
+			</Table>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

@@ -1,0 +1,49 @@
+# Lease Public Cloud: many clients in one installation, with a small directory and a database of its own for each client.
+# A release calls this file compose.override.yml, which Docker adds to compose.yml by itself. See INSTALL-PUBLIC-CLOUD.md.
+x-directory: &directory
+  DIRECTORY_URL: postgres://lease_directory:${DIRECTORY_PASSWORD:?Set DIRECTORY_PASSWORD in .env}@db:5432/lease_directory
+  CLIENT_SECRET: ${CLIENT_SECRET:?Set CLIENT_SECRET in .env}
+  BRANDING_DIR: /branding
+
+services:
+  db:
+    # Five connections for each client in use at the same moment: enough for about 50.
+    command: ["postgres", "-c", "max_connections=300"]
+
+  # Also makes databases, so only this container knows the login that may do it:
+  #   docker compose run --rm migrate node scripts/client.js list
+  migrate:
+    environment:
+      <<: *directory
+      ADMIN_DATABASE_URL: postgres://lease:${DB_PASSWORD}@db:5432/postgres
+  # Makes and updates the databases of clients asked for on the system page. Not reachable from outside.
+  setup:
+    image: ${APP_IMAGE:-lease-management}:${APP_VERSION:-1.2.0}
+    command: ["node", "scripts/setup.js"]
+    restart: unless-stopped
+    init: true
+    security_opt: ["no-new-privileges:true"]
+    healthcheck: { disable: true }
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "5" }
+    environment:
+      <<: *directory
+      ADMIN_DATABASE_URL: postgres://lease:${DB_PASSWORD}@db:5432/postgres
+      FILES_DIR: /files
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+  # The others know only the directory. An empty DATABASE_URL takes away the login of the administrator.
+  app:
+    environment:
+      <<: *directory
+      DATABASE_URL: ""
+    volumes: ["files:/files", "./branding:/branding:ro"]
+  jobs:
+    environment:
+      <<: *directory
+      DATABASE_URL: ""
+
+  backup:
+    environment:
+      DIRECTORY: lease_directory

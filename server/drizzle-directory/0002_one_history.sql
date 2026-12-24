@@ -1,0 +1,2 @@
+INSERT INTO platform_log (admin_id, action, client_id, created_at) SELECT admin_id, 'client_opened', client_id, created_at FROM client_choice;--> statement-breakpoint
+DROP TABLE "client_choice" CASCADE;
