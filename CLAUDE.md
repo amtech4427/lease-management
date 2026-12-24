@@ -7,7 +7,7 @@ Work one phase at a time and check in with the owner after each.
 
 ## Current state
 
-- All eight phases are built. First commit on 25 December 2026, on `main`, no remote. Commit and push only when the owner asks.
+- All eight phases are built. First commit on 25 December 2026, on `main`; remote is the private repository `amtech4427/lease-management` on GitHub. Commit and push only when the owner asks.
 - **Two products, one code (owner, 24 December 2026).** *Lease Private Cloud* (one client on its own server) and *Lease Public Cloud* (SaaS, many clients, system level) are made from this folder by `npm run release`: same image, different settings (`editions/`), guide and, for public, `compose.saas.yml` (called `compose.override.yml` in the package). Never copy or fork the code for one of them. The packages set `EDITION`; a public one refuses to start without its second compose file. Three folders side by side:
   - `lease-management` (this one): code, tests, documents. Compose project `lease-dev`: database on port 5433 for the tests (`docker compose up -d db`), app on 3020 with live reload.
   - `../lease-private-cloud`: **the trial**, http://localhost:3001, compose project `lease-private-cloud`.
